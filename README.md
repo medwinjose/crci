@@ -87,12 +87,12 @@ emulated on one host; three seeds per configuration, every run within the testbe
 | Setting | Result |
 |---|---|
 | 20–500 nodes, random geometric and 4-regular topologies, a relay replaying every message | Banned by all its neighbours in every run (≈ 2 s at 1 msg/s); 0 honest nodes banned; every honest message delivered after the ban, also to nodes that relied on the evicted relay |
-| Packet loss 0–20 %, delay 40 ± 15 ms, reordering up to 15 % (162 runs) | 0 honest nodes banned at any loss level; median eviction 2.0–2.2 s; with 60 s to recover, every message reached every honest node at 20 % loss (final build, 18 runs at 20 % loss: slowest delivery 21.8 s, p99 5.0 s; over earlier sets the worst case ranged 17.5–55.8 s and the p99 3–9 s, see [the repeat sets](docs/benchmarks.md#the-latency-tail-at-20--loss-over-repeat-sets)) |
-| A replayer that keeps its rate budget empty | Banned by all 10 neighbours, median 12–37 ms per run, slowest 236 ms (before: never banned, honest delivery 32–49 %) |
+| Packet loss 0–20 %, delay 40 ± 15 ms, reordering up to 15 % (162 runs) | 0 honest nodes banned at any loss level; median eviction 2.0–2.2 s; with 60 s to recover, every message reached every honest node at 20 % loss (final build, 18 runs at 20 % loss: slowest delivery 20.8 s, p99 3.8 s; over earlier sets the worst case ranged 17.5–55.8 s and the p99 2.4–9 s, see [the repeat sets](docs/benchmarks.md#the-latency-tail-at-20--loss-over-repeat-sets)) |
+| A replayer that keeps its rate budget empty | Banned by all 10 neighbours, median 12–16 ms per run, slowest 161 ms (before: never banned, honest delivery 32–49 %) |
 | A node flooding fresh, validly signed messages at 40 msg/s | Honest delivery 100 % (before the per-origin budget: 82–98 %) |
 | Offered load | No honest message dropped at 16 msg/s network-wide; one node can sustain at most 5 msg/s |
 | 20 % or 50 % of the links going down and up every 5–10 s, with and without a replayer (102 runs) | 0 honest nodes banned or struck; every message delivered to every node; the replayer banned by all neighbours within 8.1 s |
-| One adversary host with any number of keys: forged signatures from 8 connections per target with a new key after each ban, a flood of fresh messages from new origins, idle connections to every node (24 runs, limits per address on and off) | 0 honest nodes banned. Per target, 820 forged signatures checked in 130 s with the limits (3 per handshake the host may open) against 3 444 without; 2 607 flood messages accepted (bound 2 620) against 10 040, honest delivery 0.997 against 0.957 ([details](docs/benchmarks.md#an-adversary-host-with-free-identities)) |
+| One adversary host with any number of keys: forged signatures from 8 connections per target with a new key after each ban, a flood of fresh messages from new origins, idle connections to every node (24 runs, limits per address on and off) | 0 honest nodes banned. Per target, 819 forged signatures checked in 130 s with the limits (3 per handshake the host may open) against 3 477 without; 2 607 flood messages accepted (bound 2 620) against 10 053, honest delivery 1.00 against 0.957 ([details](docs/benchmarks.md#an-adversary-host-with-free-identities)) |
 | 10–45 % of the nodes replaying, N = 20/50/100 (90 runs) | Every honest neighbour of every replayer bans it (3 958 of 3 958), median ≈ 2 s, 0 honest nodes banned; honest delivery inside the connected part 100 %. Removing up to 45 % of the nodes can cut honest nodes off: 27 of 72 runs, see the [partition probabilities](docs/benchmarks.md#share-of-replaying-nodes) |
 
 Every number above links back to a raw data file and the exact command in
@@ -165,10 +165,9 @@ networked TCP node and the test suite. Done: a network-emulation testbed of real
 nodes, loss, delay, jitter, reordering, attacker variants, invalid-signature floods, link flapping, defence baselines and ablations, and a sweep of the share of replaying nodes up to 45 %) and an in-process simulation of up to 5 000
 nodes, cross-checked against the testbed ([results](docs/benchmarks.md#in-process-simulation-up-to-5-000-nodes)).
 Node IDs are derived from public keys, so no node can claim another's ID, and a node started with
-`--key-file` keeps its ID across restarts. Every measurement in the final data set comes from one node build
-([final data set](docs/benchmarks.md#final-build-every-data-set-on-one-binary)); limits per address and floors for
-forgotten origins came after it and were measured on their own build, with the smoke set and the simulation
-repeated on it ([results](docs/benchmarks.md#an-adversary-host-with-free-identities)).
+`--key-file` keeps its ID across restarts. Every measurement in the final data set, including the limits per address and the floors for forgotten origins,
+comes from one node build ([final data set](docs/benchmarks.md#final-build-every-data-set-on-one-binary),
+[adversary-host results](docs/benchmarks.md#an-adversary-host-with-free-identities)).
 
 Keys are free, so a TCP node charges its connection, handshake, frame and message limits to each sender's
 network address rather than its key: one machine gains nothing from more keys

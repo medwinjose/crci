@@ -72,9 +72,11 @@ git history; `git log` is the complete record.
 - The process tests find the node binary through `CARGO_BIN_EXE_crci-node` instead of guessing the target
   folder; a newer clippy's `needless_bool` and `irrefutable_let_patterns` findings are fixed (no behaviour
   change).
-- Every data set in `docs/benchmarks.md` and the four figures are regenerated on one node binary; the
-  results are in `docs/evidence/final-2026-11-12/`, produced by one `make reproduce` from a fresh clone
-  (the earlier set, `final-2026-11-09/`, predates the sync fix below; both meet the same criteria).
+- Every data set in `docs/benchmarks.md` and the four figures are regenerated on one node binary built from
+  the current source; the results are in `docs/evidence/final-2026-12-03/`, produced by one `make reproduce`
+  from a fresh clone (20.8 h; 441 tests passed first), now including the adversary-host set. The earlier sets
+  (`final-2026-11-12/`, `final-2026-11-09/`) predate the per-address limits, the framing fixes and the digest
+  change above; all meet the same criteria and the safety outcomes are the same.
 - `make reproduce` also runs the contact-trace replay and the benches (`make benches`: in-process eviction,
   Ed25519, recovery, message size, proof-of-work cost) and draws the figures from its own runs
   (`make run-figures`, `make_figures.py --data`); `make tla` stays a separate step (Java).
