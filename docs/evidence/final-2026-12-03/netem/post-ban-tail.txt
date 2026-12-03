@@ -1,0 +1,41 @@
+# 20 % loss, 5 s drain (netem set): runs netem-l20-*
+runs 18  deliveries 31209  p50 325 ms  p95 978 ms  p99 2431 ms  max 14811 ms
+  netem-l20-mesh-100-s1: p99 1109 ms  max 6235 ms
+  netem-l20-mesh-100-s2: p99 1048 ms  max 2465 ms
+  netem-l20-mesh-100-s3: p99 1059 ms  max 1722 ms
+  netem-l20-mesh-20-s1: p99 739 ms  max 1019 ms
+  netem-l20-mesh-20-s2: p99 1094 ms  max 2079 ms
+  netem-l20-mesh-20-s3: p99 1127 ms  max 3046 ms
+  netem-l20-mesh-50-s1: p99 964 ms  max 1795 ms
+  netem-l20-mesh-50-s2: p99 1112 ms  max 2202 ms
+  netem-l20-mesh-50-s3: p99 1102 ms  max 1279 ms
+  netem-l20-rgg-100-s1: p99 1616 ms  max 14811 ms
+  netem-l20-rgg-100-s2: p99 1420 ms  max 7783 ms
+  netem-l20-rgg-100-s3: p99 680 ms  max 1170 ms
+  netem-l20-rgg-20-s1: p99 4924 ms  max 5765 ms
+  netem-l20-rgg-20-s2: p99 8648 ms  max 12515 ms
+  netem-l20-rgg-20-s3: p99 5519 ms  max 8253 ms
+  netem-l20-rgg-50-s1: p99 1713 ms  max 8923 ms
+  netem-l20-rgg-50-s2: p99 1135 ms  max 2221 ms
+  netem-l20-rgg-50-s3: p99 3729 ms  max 5262 ms
+
+# 20 % loss, 60 s drain (eventual set): runs l20-*
+runs 18  deliveries 31956  p50 333 ms  p95 1086 ms  p99 3784 ms  max 20789 ms
+  l20-mesh-100-s1: p99 983 ms  max 2045 ms
+  l20-mesh-100-s2: p99 1117 ms  max 3784 ms
+  l20-mesh-100-s3: p99 1091 ms  max 2522 ms
+  l20-mesh-20-s1: p99 774 ms  max 1152 ms
+  l20-mesh-20-s2: p99 1027 ms  max 2003 ms
+  l20-mesh-20-s3: p99 794 ms  max 865 ms
+  l20-mesh-50-s1: p99 1092 ms  max 2499 ms
+  l20-mesh-50-s2: p99 987 ms  max 3654 ms
+  l20-mesh-50-s3: p99 1043 ms  max 1618 ms
+  l20-rgg-100-s1: p99 2896 ms  max 15480 ms
+  l20-rgg-100-s2: p99 2712 ms  max 10293 ms
+  l20-rgg-100-s3: p99 696 ms  max 1822 ms
+  l20-rgg-20-s1: p99 12826 ms  max 18765 ms
+  l20-rgg-20-s2: p99 12336 ms  max 20789 ms
+  l20-rgg-20-s3: p99 19358 ms  max 20522 ms
+  l20-rgg-50-s1: p99 2576 ms  max 6322 ms
+  l20-rgg-50-s2: p99 1756 ms  max 4149 ms
+  l20-rgg-50-s3: p99 9179 ms  max 11417 ms

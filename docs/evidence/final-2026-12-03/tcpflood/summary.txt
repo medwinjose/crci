@@ -1,0 +1,8 @@
+sent=1000080 failed=0 connections=90 rate_per_connection=20 seconds=556.5
+receiver acceptances: 987268 (lines printed 101369, held back 885899)
+honest originated: 569
+honest acceptance lines printed by the receiver: 569
+honest rate-limited lines: 0
+honest banned: 0
+receiver log bytes: 32191741
+samples=113 run_s=561 rss_at_tenth_kib=18200 rss_end_kib=20740 rss_max_kib=20740 cpu_s=174.61

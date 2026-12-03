@@ -1,0 +1,11 @@
+cargo run --release -p crci-node --example envelope_size
+   Compiling crci-node v2.1.0 (/root/t48/src/crates/crci-node)
+    Finished `release` profile [optimized] target(s) in 0.58s
+     Running `target/release/examples/envelope_size`
+variant,json_min,json_mean,json_max,frame_min,frame_mean,frame_max,canonical,canonical_plus_sig
+gossip_no_note,600,617.8,635,865,887.3,908,155,219
+gossip_note_20,617,635.9,650,879,905.5,925,183,247
+gossip_note_100,695,715.6,732,961,984.8,1009,263,327
+sync_request_1_origin_0_held,695,716.4,737,958,985.6,1009,222,286
+sync_request_1_origin_8_held,724,740.5,756,988,1009.4,1031,286,350
+sync_request_5_origins_16_held,1121,1136.6,1153,1383,1406.1,1430,986,1050

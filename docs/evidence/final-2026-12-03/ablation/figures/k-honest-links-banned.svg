@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="Helvetica, Arial, sans-serif" font-size="11"><rect width="640" height="380" fill="white"/>
+<text x="70" y="18" font-size="13" font-weight="bold">Honest links banned against honest duplicates, by strike threshold k</text>
+<text x="70" y="34" fill="#555">simulation (no sockets, simulated time, no CPU or bandwidth model); N = 100, mean of rgg and mesh, 3 seeds; equal values overlap</text>
+<line x1="70" y1="284.0" x2="620" y2="284.0" stroke="#ddd" stroke-width="0.6"/>
+<text x="66" y="287.9" text-anchor="end">0</text>
+<line x1="70" y1="237.6" x2="620" y2="237.6" stroke="#ddd" stroke-width="0.6"/>
+<text x="66" y="241.5" text-anchor="end">0.2</text>
+<line x1="70" y1="191.2" x2="620" y2="191.2" stroke="#ddd" stroke-width="0.6"/>
+<text x="66" y="195.0" text-anchor="end">0.4</text>
+<line x1="70" y1="144.8" x2="620" y2="144.8" stroke="#ddd" stroke-width="0.6"/>
+<text x="66" y="148.7" text-anchor="end">0.6</text>
+<line x1="70" y1="98.4" x2="620" y2="98.4" stroke="#ddd" stroke-width="0.6"/>
+<text x="66" y="102.2" text-anchor="end">0.8</text>
+<line x1="70" y1="52.0" x2="620" y2="52.0" stroke="#ddd" stroke-width="0.6"/>
+<text x="66" y="55.9" text-anchor="end">1</text>
+<text x="11" y="168" transform="rotate(-90 11 168)" text-anchor="middle">share of honest links ever banned</text>
+<text x="115.8" y="302" text-anchor="middle">0</text>
+<text x="207.5" y="302" text-anchor="middle">1e-05</text>
+<text x="299.2" y="302" text-anchor="middle">3e-05</text>
+<text x="390.8" y="302" text-anchor="middle">0.0001</text>
+<text x="482.5" y="302" text-anchor="middle">0.0003</text>
+<text x="574.2" y="302" text-anchor="middle">0.001</text>
+<text x="345" y="316" text-anchor="middle">probability q that an honest node's frame reaches its peer twice (injected fault)</text>
+<line x1="70" y1="284" x2="620" y2="284" stroke="black"/><line x1="70" y1="52" x2="70" y2="284" stroke="black" stroke-width="0.6"/>
+<polyline fill="none" stroke="#4477aa" stroke-width="2.0" points="115.8,284.0 207.5,271.2 299.2,250.5 390.8,190.4 482.5,121.9 574.2,76.3"/>
+<circle cx="115.8" cy="284.0" r="3.5" fill="#4477aa"/>
+<circle cx="207.5" cy="271.2" r="3.5" fill="#4477aa"/>
+<circle cx="299.2" cy="250.5" r="3.5" fill="#4477aa"/>
+<circle cx="390.8" cy="190.4" r="3.5" fill="#4477aa"/>
+<circle cx="482.5" cy="121.9" r="3.5" fill="#4477aa"/>
+<circle cx="574.2" cy="76.3" r="3.5" fill="#4477aa"/>
+<line x1="70" y1="341" x2="84" y2="341" stroke="#4477aa" stroke-width="2.0"/><circle cx="77.0" cy="341.0" r="3.5" fill="#4477aa"/><text x="87" y="344">k = 1</text>
+<polyline fill="none" stroke="#cc6677" stroke-width="2.0" points="115.8,284.0 207.5,284.0 299.2,284.0 390.8,282.8 482.5,258.7 574.2,128.8"/>
+<rect x="112.3" y="280.5" width="7.0" height="7.0" fill="#cc6677"/>
+<rect x="204.0" y="280.5" width="7.0" height="7.0" fill="#cc6677"/>
+<rect x="295.7" y="280.5" width="7.0" height="7.0" fill="#cc6677"/>
+<rect x="387.3" y="279.3" width="7.0" height="7.0" fill="#cc6677"/>
+<rect x="479.0" y="255.2" width="7.0" height="7.0" fill="#cc6677"/>
+<rect x="570.7" y="125.3" width="7.0" height="7.0" fill="#cc6677"/>
+<line x1="260" y1="341" x2="274" y2="341" stroke="#cc6677" stroke-width="2.0"/><rect x="263.5" y="337.5" width="7.0" height="7.0" fill="#cc6677"/><text x="277" y="344">k = 3</text>
+<polyline fill="none" stroke="#228833" stroke-width="2.0" points="115.8,284.0 207.5,284.0 299.2,284.0 390.8,283.9 482.5,281.6 574.2,188.5"/>
+<polygon points="115.8,279.6 111.8,287.5 119.9,287.5" fill="#228833"/>
+<polygon points="207.5,279.6 203.5,287.5 211.5,287.5" fill="#228833"/>
+<polygon points="299.2,279.6 295.1,287.5 303.2,287.5" fill="#228833"/>
+<polygon points="390.8,279.6 386.8,287.4 394.9,287.4" fill="#228833"/>
+<polygon points="482.5,277.2 478.5,285.1 486.5,285.1" fill="#228833"/>
+<polygon points="574.2,184.1 570.1,192.0 578.2,192.0" fill="#228833"/>
+<line x1="450" y1="341" x2="464" y2="341" stroke="#228833" stroke-width="2.0"/><polygon points="457.0,336.6 453.0,344.5 461.0,344.5" fill="#228833"/><text x="467" y="344">k = 5</text>
+</svg>

@@ -1,0 +1,627 @@
+cargo bench -p crci-node --bench byzantine_bench
+   Compiling crci-node v2.1.0 (/root/t48/src/crates/crci-node)
+    Finished `bench` profile [optimized] target(s) in 1.91s
+     Running benches/byzantine_bench.rs (target/release/deps/byzantine_bench-2a1f52b306c62063)
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-df7db0802ad1bbfc134450ebae4ce4d8-1' → sig: d8a8d4d4...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-e78b57485c9d2e8316d12080b14cbba0-1' → sig: 9763f12f...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-c63c9c8c816cf72cadf1c8471e264a30-1' → sig: 7d2eb1e0...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-70187d1fba3fd6d40898da9d7123565d-1' → sig: 4484f315...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-7595dbae3851187237ece2a2e6211d1b-1' → sig: 311c1487...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-d8fa5ec3342fe7ad5bbd35d7f059e76a-1' → sig: babd6d0a...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-7c1aaec53630a40263d75a2be757fe40-1' → sig: e89a7c9a...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-f4d961f63ba365bd925d898376114079-1' → sig: 035d9644...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-7a7c7b0cd15c29037a834b7e4721d708-1' → sig: a5846da5...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-c3a6aa54329d5afe2114d42566697fb5-1' → sig: 044811f7...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-2a1e9d3d7669cffc026e8e47beeef509-1' → sig: 5823849c...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-973826965cb22c6688257b00611134c0-1' → sig: 8235c1c0...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-eb58280a7f2cce708c4de33c4cc9c785-1' → sig: 5a260532...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-7430f63d516e7125bf7408a2ff04ead7-1' → sig: 150ab599...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-3df100b0d4fa17d93dcc51a877d6680e-1' → sig: 8087078c...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-0fac8993443ed586d62e0c859bd0d103-1' → sig: c10fbe7a...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-3116457901afb2c4d8e20d026053a8fd-1' → sig: d406d1df...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-11b3b66a23aea115e9a666cc67b2e5c3-1' → sig: 669ae709...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-905ceabe82519fdfac2350475479898e-1' → sig: c4f5cd2d...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-a8bad87d7c4a4a2c49cca33afab2eaed-1' → sig: 57f69d67...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-34f93a45d4768cb63af6a96b81f06468-1' → sig: 506c87c8...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-33a595d4634e9170ce5bbd02e96a4141-1' → sig: 63e85f42...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-d5aec8913dfa6de3f699d575afa0bf41-1' → sig: 16593ec0...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-fedcf720f08704c60d6aaed3b54da333-1' → sig: 4dc8daf5...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-a5051a538d2cc892cd2a4d82da1613b0-1' → sig: 595fa550...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-7c43625d85f1b63735db2acc6f30ea47-1' → sig: 43f051e2...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-1dd4af83bfccf6ee2eed4d666c910986-1' → sig: 2035cbe5...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-ca6cbdf7f24a2a9791e1c28344156cd0-1' → sig: 4bb127db...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-2f023f6778e8fcba8261f84b08427518-1' → sig: ef3c163b...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-0c09b835add3c99384006e084a3275b0-1' → sig: 8ae7ba88...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-7f5e420bba6db7c18901bd8bf3d881c7-1' → sig: db686b53...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-8b7ef774c05b98402b204cea7c3edab7-1' → sig: 7a3d1860...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-6dbf331262a48b5d23fc16fbefbdb28c-1' → sig: 51513a09...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-d36fc6cb4181b85d4137c27c90137be6-1' → sig: 7ea72a1e...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-f219920dbcdce98455cf43034da9354d-1' → sig: 9d8b22e8...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-7e831b4e07075fc1927bd35a1ae24256-1' → sig: 1d579c0b...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-3e53fb36c9bed315e174c0259cfe63d2-1' → sig: 35477690...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-40a71439ecb8dbc54e46761df9328f02-1' → sig: a8d5caf3...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-eed3af30015c29646d155d0d8927fb59-1' → sig: 845aa5b4...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-4f30b50de986cab788f43b76bd92315e-1' → sig: 4f8d9e30...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-a7ee22c510e2cadded5088b9ca90085a-1' → sig: d330e7c7...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-14b516a2af645e4d60e0a208d0ac7c37-1' → sig: 73cc54e0...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-ae37fc6b15c033150f041b465cb0f099-1' → sig: f843d745...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-097947d415d6c0cedd456998e887f27d-1' → sig: 1438adc7...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-6f0bdfa622ab06cf3709d73fcaf54f8f-1' → sig: 704e34b9...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-2dbb489678e998726c81793924ed5a15-1' → sig: 5837463c...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-0cee9c33555c40df9aa960ef613ab7d7-1' → sig: 2285d995...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-6a063773116cf8ba19107738137e129b-1' → sig: c2659c17...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-4be705136637891dba8e760831075a60-1' → sig: 5d6d8977...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-84a000074d07c9ae5ca98502603ff336-1' → sig: 267422a8...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+
+=== Byzantine Eviction Benchmark (Jitter: false) ===
+Trials: 50
+Mean eviction latency: 0.00ms
+Median (p50): 0ms
+Min latency: 0ms
+Max latency: 0ms
+Successful Isolation & Survivability: 50/50
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-2cbaf60507019b04179ea5d6bc7bd47a-1' → sig: f9c4101b...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-7bba2d5e58ec22168b149f9d95c78a1a-1' → sig: 7c2a07a3...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-ccc87b1b037477c2fcfe578e226a492c-1' → sig: 7bba3add...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-0893624a992fe33f3972bc8da0932f97-1' → sig: f84eade5...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-2b05bfaf361179aaf8b67e9a4718e385-1' → sig: 67bcb996...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-8e244852e2b223a19f7019d9d15fa92c-1' → sig: 15b2a9eb...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-96ce52b947aa7c86df083d7e54e836e4-1' → sig: 2e7a016e...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-f5b097824880511ed64f1275af38f90d-1' → sig: 768a6f99...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-df648a8f5f90a90c0f8110882751d92b-1' → sig: 965d4499...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-2f03e8bcff9264a1d31ea96a100aff21-1' → sig: 46cff06f...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-37dc9c951290eacc02db6c8c6a960169-1' → sig: 348d31ed...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-bed20ac6b644ae333606e20a29648d87-1' → sig: 4503afd2...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-654061318f3649d247afd7f92f6418c7-1' → sig: 86442b9c...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-e850ad99b872049b1b808ce307b67456-1' → sig: ffde2f65...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-5cc946c644565efef7888ddf3c455f81-1' → sig: 7bff305c...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-97e14c9cd71ccb8b6cd692738406386a-1' → sig: cb646348...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-7902ed0aacc69f017fe944658a483f8a-1' → sig: 79108957...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-8799d8e967dbbc1330a90a810d490c6f-1' → sig: 4447d35d...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-9a967f3342f8819edddcc84584f2cb0c-1' → sig: 0679bd1f...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-fd36176af9026cb6c349cd04b75ceb3e-1' → sig: 1bc3981e...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-4c281426090b9b5673e75b93af9b487e-1' → sig: 1cb84e79...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-82a87a4397323f2690fa73d8cf67d0d7-1' → sig: a90a1131...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-991f3beeedbc0a19f3cd0541b10e8ceb-1' → sig: acfe0605...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-437c67f488c197b7b74f047020387dd0-1' → sig: a00f811d...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-2aa5e31edc3529a3868bd4484c700298-1' → sig: e062db95...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-e82062c5319a077b9c0f25f8cb44b16b-1' → sig: e6515355...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-0e934bebbe2b3c704259c03e0db98817-1' → sig: 336e6f4b...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-cd22f4e432c7b2e801e49342ffabe347-1' → sig: 8053c409...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-8dfb23ecb35a02a0381470cff1bb8da5-1' → sig: 6f3710f9...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-b44b8d8942f8f746523294ed9f6db87b-1' → sig: 9bf533d2...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-eea51391d74482362125f3150ffad5e5-1' → sig: 6afc2189...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-4b76a4b3bef27254e0dfe3c541af7474-1' → sig: 49601f68...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-49a2b0a3c43b8fbaa8cc7a705acdf57d-1' → sig: 7d135bc8...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-a3c84cb3e9186cacd85592f157647133-1' → sig: 853be545...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-90c4b68ad51f1cb947b0b2cdc1045255-1' → sig: 5b601463...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-ddecd79e65450aad594c87cd32ff2c0d-1' → sig: 15168ef5...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-691e4ff7531e9ae4bc41697aa74c61d9-1' → sig: 35563cc0...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-1f4b5c7dbf7b5c335fd9726a4aac1fa2-1' → sig: fa52928a...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-6a6fe89e5fc9cf37bf1674a9a947b3eb-1' → sig: b2a2d7cf...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-96c0e980a47f6046bcb4d44be65f9496-1' → sig: fc3a316b...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-6896903d5edd93d8a5b63c5796159a02-1' → sig: 62aa8834...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-dd3f46fc82a616f09ae9d079cad63370-1' → sig: 94265ed4...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-223123a1de3cb2012bc1d136fe4abf2f-1' → sig: 79d8426a...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-8c40d85f546e9f3d86ef8d2e724dd053-1' → sig: 49eb5028...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-52342aa6e41534905aef0b3aea9e0083-1' → sig: e71b77ca...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-2dc89d6372974bbe42c18fd1388c22c8-1' → sig: eead17db...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-990b79ab51b1773106882f1063f32923-1' → sig: 0625b5ca...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-4cac95dffb48a1221c7fda89abb83dc8-1' → sig: 1028eac0...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-1c73c325f38c78373d4c63e7d53c3f67-1' → sig: 3043f81c...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-d3d1e978e00eca4565d3ecee36c8e980-1' → sig: 79024e30...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+  ⚠ [node-a] MALICIOUS REPLAY from 'node-b' — same message 'msg-b' sent repeatedly!
+
+=== Byzantine Eviction Benchmark (Jitter: true) ===
+Trials: 50
+Mean eviction latency: 45.74ms
+Median (p50): 46ms
+Min latency: 45ms
+Max latency: 46ms
+Successful Isolation & Survivability: 50/50
+
+=== Comparing Naive Monotonic Rejection vs Sliding Window ===
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+  ✍  [node-a] originating 'head-398bf690b24dacab00af01fba64adbf0-1' → sig: 4a23b551...
+  [node-a][zone-a] normal | sev:5 conf:5 vis:direct | note: —
+Sliding window result: Honest peer banned due to packet reordering? false
+A naive `seq <= last_seq` rule WOULD have penalized the peer here, potentially banning them after 3 reordered packets.

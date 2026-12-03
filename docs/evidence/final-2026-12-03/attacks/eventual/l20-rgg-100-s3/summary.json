@@ -1,0 +1,309 @@
+{
+ "run": "/root/t48/out/r-attacks/eventual/l20-rgg-100-s3",
+ "topology": {
+  "kind": "rgg",
+  "seed": 3,
+  "metrics": {
+   "nodes": 100,
+   "edges": 399,
+   "mean_degree": 7.98,
+   "min_degree": 3,
+   "max_degree": 15,
+   "diameter": 10,
+   "avg_shortest_path": 4.2501,
+   "clustering": 0.6075
+  }
+ },
+ "config": {
+  "delay_ms": 40,
+  "jitter_ms": 15,
+  "loss": 20.0,
+  "reorder": 0,
+  "rx_kbit": 0,
+  "window": 60,
+  "source_rate": 0.5,
+  "bg_rate": 0.5,
+  "fault_at": 20,
+  "no_fault": false,
+  "replay_copies": 2,
+  "corrupt_signatures": false,
+  "corrupt_for": null,
+  "defence": null,
+  "strikes_to_ban": null,
+  "replay_window": null,
+  "flap_fraction": 0,
+  "flap_mode": "symmetric",
+  "flap_min_s": 5,
+  "flap_max_s": 10,
+  "flap_start": 10,
+  "flap_stop": null,
+  "byz_rate": 0,
+  "attackers_pct": 0,
+  "refill": null,
+  "settle": 20,
+  "drain": 60,
+  "pings": 10,
+  "worker_threads": 2,
+  "backlog": 30000,
+  "host_attack": null,
+  "host_attack_targets": "byzantine-neighbours",
+  "host_attack_addresses": 1,
+  "host_attack_per_source": 8,
+  "host_attack_rate": 400,
+  "host_attack_rotate_every": 20,
+  "host_attack_start": 20,
+  "per_host_limits": null,
+  "outage_at": null,
+  "outage_for": 10,
+  "outage_nodes": "all"
+ },
+ "launch": {
+  "listening_at_t0": 100,
+  "alive_at_end": 100,
+  "nodes": 100
+ },
+ "roles": {
+  "source": "n014",
+  "byzantine": "n088",
+  "byzantine_degree": 12,
+  "downstream": 28
+ },
+ "messages_originated_in_window": 60,
+ "delivery_ratio": {
+  "post": {
+   "n": 32,
+   "median": 1.0,
+   "p95": 1.0,
+   "max": 1.0,
+   "mean": 1.0
+  },
+  "during": {
+   "n": 6,
+   "median": 1.0,
+   "p95": 1.0,
+   "max": 1.0,
+   "mean": 1.0
+  },
+  "warmup": {
+   "n": 6,
+   "median": 1.0,
+   "p95": 1.0,
+   "max": 1.0,
+   "mean": 1.0
+  },
+  "pre": {
+   "n": 16,
+   "median": 1.0,
+   "p95": 1.0,
+   "max": 1.0,
+   "mean": 1.0
+  }
+ },
+ "attack_window": {
+  "messages": 38,
+  "delivery": {
+   "n": 38,
+   "median": 1.0,
+   "p95": 1.0,
+   "max": 1.0,
+   "mean": 1.0
+  },
+  "honest_deliveries": 3724,
+  "goodput_per_s": 93.44,
+  "seconds": 39.9
+ },
+ "messages_fully_delivered": {
+  "post": 32,
+  "during": 6,
+  "warmup": 6,
+  "pre": 16
+ },
+ "latency_ms": {
+  "post": {
+   "n": 3136,
+   "median": 265,
+   "p95": 559,
+   "max": 1822,
+   "mean": 288.04
+  },
+  "during": {
+   "n": 588,
+   "median": 235,
+   "p95": 495,
+   "max": 1062,
+   "mean": 260.03
+  },
+  "warmup": {
+   "n": 588,
+   "median": 865,
+   "p95": 3513,
+   "max": 7089,
+   "mean": 1327.49
+  },
+  "pre": {
+   "n": 1568,
+   "median": 239,
+   "p95": 482,
+   "max": 1191,
+   "mean": 258.18
+  }
+ },
+ "per_hop_excess_ms": {
+  "n": 5880,
+  "median": 19.88,
+  "p95": 187.0,
+  "max": 1793.0,
+  "mean": 49.4
+ },
+ "protocol_compute_us_per_hop": {
+  "n": 5940,
+  "median": 84,
+  "p95": 167,
+  "max": 859,
+  "mean": 96.01
+ },
+ "downstream_delivery": {
+  "warmup": [
+   84,
+   84
+  ],
+  "pre": [
+   224,
+   224
+  ],
+  "during": [
+   84,
+   84
+  ],
+  "post": [
+   448,
+   448
+  ]
+ },
+ "downstream_latency_ms": {
+  "warmup": {
+   "n": 84,
+   "median": 1359,
+   "p95": 3897,
+   "max": 4322,
+   "mean": 1609.27
+  },
+  "pre": {
+   "n": 224,
+   "median": 373,
+   "p95": 584,
+   "max": 1026,
+   "mean": 382.04
+  },
+  "during": {
+   "n": 84,
+   "median": 346,
+   "p95": 572,
+   "max": 875,
+   "mean": 367.87
+  },
+  "post": {
+   "n": 448,
+   "median": 378,
+   "p95": 630,
+   "max": 1822,
+   "mean": 405.43
+  }
+ },
+ "accepted_via_byzantine": {
+  "during": 3,
+  "pre": 15,
+  "warmup": 6
+ },
+ "fault_ms_since_t0": 20145,
+ "byzantine_banned_by": "12/12",
+ "eviction_latency_ms": {
+  "n": 12,
+  "median": 2125,
+  "p95": 6053,
+  "max": 6053,
+  "mean": 2651.17
+ },
+ "honest_false_evictions": 0,
+ "honest_nodes_banned_by_anyone": 0,
+ "honest_nodes": 99,
+ "readmissions": 0,
+ "banned_frames_dropped": 38,
+ "frames_paced": {
+  "total": 0,
+  "nodes": []
+ },
+ "rate_limit_drops": {},
+ "origin_budget_drops": {},
+ "relay_drops": {
+  "failed": 89,
+  "queue_full": 0,
+  "nodes_with_drops": 61
+ },
+ "deliveries_by_path": {
+  "gossip": 5880
+ },
+ "late_deliveries_over_5s_by_path": {
+  "gossip": 3
+ },
+ "log_counters": {
+  "sync_requests": 3834,
+  "frames_received": 51338,
+  "chain_head_frames": 2234,
+  "MALICIOUS REPLAY": 36,
+  "accepted_lines_not_printed": 0
+ },
+ "frames_from_non_neighbours": 0,
+ "frames_received_per_message": 855.63,
+ "host": {
+  "cpu_busy_pct": {
+   "n": 60,
+   "median": 3.1,
+   "p95": 4.5,
+   "max": 4.9,
+   "mean": 2.57
+  },
+  "mem_used_mib_max": 802,
+  "swap_used_mib_max": 0,
+  "swap_pages_in_out": 0,
+  "kernel_backlog_drops": 0
+ },
+ "rss_kib_per_node": {
+  "n": 100,
+  "median": 7356,
+  "p95": 7660,
+  "max": 7736,
+  "mean": 7349.92
+ },
+ "cpu_seconds_per_process": {
+  "byzantine": 0.36,
+  "byzantine_neighbours_mean": 0.24,
+  "byzantine_neighbours_max": 0.28,
+  "others_mean": 0.16
+ },
+ "rss_total_mib": 717.8,
+ "ping_rtt_ms": {
+  "n": 620,
+  "median": 80.5,
+  "p95": 102.0,
+  "max": 109.0,
+  "mean": 80.29
+ },
+ "configured_rtt_ms": {
+  "median": 79.99659037690517,
+  "p95": 100.57958909864126
+ },
+ "fidelity": {
+  "all_nodes_listening_at_t0": true,
+  "cpu_mean_below_70": true,
+  "no_kernel_backlog_drops": true,
+  "no_swap_io": true,
+  "rtt_median_within_10pct": true,
+  "rtt_p95_within_25pct": true,
+  "every_acceptance_logged": true,
+  "pass": true
+ },
+ "flap": null,
+ "ratio": null,
+ "host_attack": null
+}

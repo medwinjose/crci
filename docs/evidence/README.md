@@ -29,9 +29,21 @@ new-origin flood got honest nodes banned (`before-floors/`); the second hold des
 table (`state-heap-before-floor-table-fix.txt`). Files are as written except CRLF → LF and the scratch path
 at the end of `tla/check.log`, shortened to `tla/`; `SHA256SUMS` is of the committed files.
 
+## `final-2026-12-03/`
+
+The current data set: one `make reproduce` from a fresh clone of the public repository at commit `d3b2af6`
+(`commit.txt`, node binary in `binary.sha256`), 20.8 h, in the layout of `final-2026-11-12/` below with one more
+folder, `host-attack/` (the adversary-host set, 24 runs, now part of `make reproduce`). It also holds the figures the
+run drew from its raw runs (`figures/`), the Linux test totals of that clone (`linux-tests.txt`), the whole
+`make reproduce` output (`reproduce.log.gz`), the benches cut from it (`bench/`), and the TLC log (`tla/check.log`,
+run from Windows on the same specifications; UTF-16 and CRLF converted). `netem/post-ban-tail.txt` was computed from
+the raw runs with `scripts/testbed/post_ban_tail.py`. Raw node logs are not stored (about 8.5 GB). `SHA256SUMS` lists
+every file (text files hashed without CR, as git stores them). The two earlier sets stay as the record of what
+came before: `final-2026-11-12/` (binary `b37c74d4…`, commit `d908d3b`) and `host-limits-2026-11-17/`.
+
 ## `final-2026-11-12/`
 
-The current data set: one `make reproduce` from a fresh clone of the public repository at commit `d908d3b`
+The previous data set: one `make reproduce` from a fresh clone of the public repository at commit `d908d3b`
 (`commit.txt`, node binary in `binary.sha256`), in the same layout as `final-2026-11-09/` below, plus the figures
 the run drew from its raw runs (`figures/`, identical to `docs/figures/`), the Linux test totals of that clone
 (`linux-tests.txt`), the whole `make reproduce` output (`reproduce.log.gz`), the benches cut from it (`bench/`),

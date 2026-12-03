@@ -1,0 +1,51 @@
+cargo bench -p crci-node --bench crypto_bench
+   Compiling crci-node v2.1.0 (/root/t48/src/crates/crci-node)
+    Finished `bench` profile [optimized] target(s) in 1.34s
+     Running benches/crypto_bench.rs (target/release/deps/crypto_bench-f3b442a84b400e9c)
+Benchmarking ed25519/keygen
+Benchmarking ed25519/keygen: Warming up for 3.0000 s
+Benchmarking ed25519/keygen: Collecting 100 samples in estimated 5.0412 s (414k iterations)
+Benchmarking ed25519/keygen: Analyzing
+ed25519/keygen          time:   [12.195 µs 12.304 µs 12.448 µs]
+                        thrpt:  [80.337 Kelem/s 81.275 Kelem/s 81.998 Kelem/s]
+Found 6 outliers among 100 measurements (6.00%)
+  4 (4.00%) high mild
+  2 (2.00%) high severe
+Benchmarking ed25519/sign_wire_message
+Benchmarking ed25519/sign_wire_message: Warming up for 3.0000 s
+Benchmarking ed25519/sign_wire_message: Collecting 100 samples in estimated 5.0417 s (394k iterations)
+Benchmarking ed25519/sign_wire_message: Analyzing
+ed25519/sign_wire_message
+                        time:   [12.423 µs 12.494 µs 12.573 µs]
+                        thrpt:  [79.535 Kelem/s 80.041 Kelem/s 80.497 Kelem/s]
+Found 8 outliers among 100 measurements (8.00%)
+  5 (5.00%) high mild
+  3 (3.00%) high severe
+Benchmarking ed25519/verify_valid
+Benchmarking ed25519/verify_valid: Warming up for 3.0000 s
+Benchmarking ed25519/verify_valid: Collecting 100 samples in estimated 5.1327 s (146k iterations)
+Benchmarking ed25519/verify_valid: Analyzing
+ed25519/verify_valid    time:   [34.910 µs 35.223 µs 35.568 µs]
+                        thrpt:  [28.115 Kelem/s 28.391 Kelem/s 28.645 Kelem/s]
+Found 10 outliers among 100 measurements (10.00%)
+  9 (9.00%) high mild
+  1 (1.00%) high severe
+Benchmarking ed25519/verify_invalid
+Benchmarking ed25519/verify_invalid: Warming up for 3.0000 s
+Benchmarking ed25519/verify_invalid: Collecting 100 samples in estimated 5.1221 s (146k iterations)
+Benchmarking ed25519/verify_invalid: Analyzing
+ed25519/verify_invalid  time:   [35.312 µs 35.611 µs 35.932 µs]
+                        thrpt:  [27.830 Kelem/s 28.081 Kelem/s 28.319 Kelem/s]
+Found 6 outliers among 100 measurements (6.00%)
+  5 (5.00%) high mild
+  1 (1.00%) high severe
+Benchmarking ed25519/signing_bytes_only
+Benchmarking ed25519/signing_bytes_only: Warming up for 3.0000 s
+Benchmarking ed25519/signing_bytes_only: Collecting 100 samples in estimated 5.0001 s (232M iterations)
+Benchmarking ed25519/signing_bytes_only: Analyzing
+ed25519/signing_bytes_only
+                        time:   [21.366 ns 21.512 ns 21.668 ns]
+                        thrpt:  [46.152 Melem/s 46.485 Melem/s 46.804 Melem/s]
+Found 3 outliers among 100 measurements (3.00%)
+  3 (3.00%) high severe
+
