@@ -96,7 +96,7 @@ compromised devices.
    is over budget. A neighbour that floods new messages faster than its budget loses the excess, which also
    crowds out its own relays: persistent over-budget sending degrades it to an omission fault, which the
    mesh tolerates only through path redundancy.
-   On TCP every frame's session signature is verified before any of these checks (about 36 µs, about
+   On TCP every frame's session signature is verified before any of these checks (about 35 µs, about
    100 µs with the read, the parse and the log lines). A banned neighbour is disconnected, so this cost
    stops after the ban; a neighbour that is never struck is limited by frame pacing to 200 frames/s per
    connection, which is about 2 % of a core at the measured per-frame cost. Measured with a neighbour that

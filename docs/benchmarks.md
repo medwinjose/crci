@@ -355,6 +355,7 @@ fault (59 040 per set).
 | `b17f6f0c`, current (+ request spacing 8 s) | 1 | 3.6 s | 17.5 s | 5.4 s | 33.5 s | 1.30 % | 1 |
 | | 2 | 5.5 s | 20.1 s | 6.3 s | 28.2 s | 1.79 % | 4 |
 
+- **Later sets.** The final data sets repeat the 60 s-drain runs on later builds: the set of 2026-11-12 (after the catch-up change) has a p99 after the ban of 5.0 s and a worst case of 21.8 s, the set of 2026-12-03 3.8 s and 20.8 s ([post-ban-tail.txt](evidence/final-2026-12-03/netem/post-ban-tail.txt)); both lie inside the spread below.
 - **One set does not pin this tail down.** The p99 after the ban moved by up to 2.9 s between two sets of one build:
   a message lost near its source counts once per node it reaches, and the post-ban pool depends on when the last ban
   falls. At 20 % loss it lies somewhere between 3 and 9 s, and no tighter claim is made. The current build is inside
