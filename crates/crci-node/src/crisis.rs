@@ -2,9 +2,9 @@
 // Each function runs a complete crisis event through the mesh, exposing how
 // the system behaves under real-world conditions. Not tests — demonstrations.
 
-use crate::mesh::MeshSimulator;
-use crate::message::{Message, Signal, Visibility};
-use crate::transport::SharedInbox;
+use crci_core::mesh::MeshSimulator;
+use crci_core::message::{Message, Signal, Visibility};
+use crci_core::transport::SharedInbox;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
@@ -54,7 +54,7 @@ pub fn scenario_flood() {
             Signal::new(4, true, false, true, 5, Visibility::Direct).with_gps(11.3410, 79.8012),
             Some("water rising fast, knee deep on main street"),
         );
-        m.priority = crate::message::MessagePriority::High;
+        m.priority = crci_core::message::MessagePriority::High;
         m
     });
 
@@ -75,7 +75,7 @@ pub fn scenario_flood() {
             Signal::new(5, true, false, true, 5, Visibility::Direct),
             Some("boat torn loose, water entering ground floor"),
         );
-        m.priority = crate::message::MessagePriority::Critical;
+        m.priority = crci_core::message::MessagePriority::Critical;
         m
     });
 

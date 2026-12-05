@@ -357,14 +357,20 @@ own listen address, so it must be an address the peers can reach: a node listeni
 | `security.rs` | Node-ID derivation, payload audit, audit log types. |
 | `storage/` | `EncryptedStore`: AES-256-GCM with an Argon2id-derived key; `legacy.rs` is the older format. |
 | `transport/` | `Transport` trait; `tcp.rs` (real), `sim.rs` (in-memory), `multiplexer.rs`; `ble.rs` and `lora.rs` are stubs that return `NotAvailable`. |
-| `api.rs`, `api_types.rs` | Axum HTTP + WebSocket API (see `docs/openapi.json`). |
 | `metrics.rs` | Counters exported in Prometheus text format at `/metrics`. |
 | `ffi.rs` | UniFFI exports used by the Android app. |
 | `wasm.rs` | Interface for sandboxed edge modules; no WebAssembly engine is linked (in-process stand-in only). |
-| `bench.rs`, `bench_extended.rs`, `stress.rs`, `chaos.rs`, `crisis.rs`, `byzantine_behavior.rs` | Simulation, demo and adversary code used by the CLI demo mode and the Byzantine agent. Compiled into the library. |
 
-`crci-core` currently depends on `axum`, `tower-http`, `clap` and `tokio` (full), so these are part of
-the Android `.so` as well.
+`crci-core` holds the protocol only: it has no HTTP server and no command-line parser (`axum`, `tower` and
+`uuid` are gone; `clap` is reached only through the `bindgen` feature that builds `uniffi-bindgen`). The
+Android library still links `tokio` (the runtime and the TCP transport use it).
+
+The desktop-only code lives in the library target of `crates/crci-node`:
+
+| Module | Role |
+|---|---|
+| `api.rs`, `api_types.rs` | Axum HTTP + WebSocket API (see `docs/openapi.json`). |
+| `bench.rs`, `bench_extended.rs`, `stress.rs`, `chaos.rs`, `crisis.rs`, `byzantine_behavior.rs` | Simulation, demo and adversary code used by the CLI demo mode and the Byzantine agent. |
 
 ## Binaries (`crates/crci-node`)
 
@@ -372,7 +378,7 @@ the Android `.so` as well.
 |---|---|
 | `crci-node` | Main CLI. `--listen` (+ `--peers`/`--dial`) runs a TCP node with the HTTP API on port 8080. `--send … --to …` sends one message. `--byzantine <mode> --to …` runs an adversary that sends signed frames (`replay`, `false_allclear`, `sybil`, `flood`, `partition_heal`) or frames that must be rejected (`bad_signature`, `unsigned`, `unsigned_mce`). With no arguments it runs a scripted in-process demonstration and serves the API. Experiment options for a `--listen` node: `--emit-count`/`--emit-interval-ms`/`--emit-delay-ms` originate signed messages periodically; `--replay-after-ms`/`--replay-copies` make the node send every gossip message several times from then on (fault injection); both delays count from process start, or from `--experiment-epoch-unix-ms` so that many nodes share one schedule. `--corrupt-signatures` (with `--corrupt-for-ms` to stop after a while) makes the node corrupt the signature of everything it sends from the fault on. `--defence full|static-bucket|vanilla`, `--strikes-to-ban K` and `--replay-window W` (at most 1024) switch defences off or change the strike threshold and the replay window (baselines and ablations; the defaults are the protocol as shipped). Origination, acceptance and bans are logged with a Unix-millisecond timestamp (`at_ms=`). |
 | `byzantine_agent`, `adv_client` | Stand-alone adversary clients. |
-| `uniffi-bindgen` (in `crci-core`) | Generates Kotlin bindings. |
+| `uniffi-bindgen` (in `crci-core`, feature `bindgen`) | Generates Kotlin bindings. |
 
 ## Android and web
 

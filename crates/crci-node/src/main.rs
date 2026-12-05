@@ -1,6 +1,7 @@
 #![allow(dead_code)]
 use crci_core::transport::Transport;
 use crci_core::*;
+use crci_node::{api, bench, bench_extended, chaos};
 mod cli;
 
 use mesh::MeshSimulator;
@@ -35,7 +36,7 @@ async fn main() {
             "Running as Byzantine node in mode: {} targeting: {}",
             byz_mode, target
         );
-        match crci_core::byzantine_behavior::run_byzantine_behavior(
+        match crci_node::byzantine_behavior::run_byzantine_behavior(
             &target,
             &node_id,
             &byz_mode,
@@ -214,7 +215,7 @@ async fn main() {
     }
     let (ws_tx, _) = tokio::sync::broadcast::channel(100);
     let (divergence_tx, _) = tokio::sync::broadcast::channel(100);
-    let state = Arc::new(crci_core::api::ApiState {
+    let state = Arc::new(crci_node::api::ApiState {
         node_count: Arc::new(std::sync::RwLock::new(9)),
         peer_list: Arc::new(std::sync::RwLock::new(vec![
             "node-001".to_string(),
@@ -510,16 +511,16 @@ async fn main() {
         }
 
         // ── Sessions 11-13: Adversarial Stress Tests ─────────────────────────────
-        crci_core::stress::test_large_network();
-        crci_core::stress::test_sybil_attack();
-        crci_core::stress::test_signature_forgery();
-        crci_core::stress::test_network_partition();
+        crci_node::stress::test_large_network();
+        crci_node::stress::test_sybil_attack();
+        crci_node::stress::test_signature_forgery();
+        crci_node::stress::test_network_partition();
 
         // ── Crisis Scenarios ──────────────────────────────────────────────────────
-        crci_core::crisis::scenario_flood();
-        crci_core::crisis::scenario_earthquake();
-        crci_core::crisis::scenario_conflict();
-        crci_core::crisis::scenario_hazmat();
+        crci_node::crisis::scenario_flood();
+        crci_node::crisis::scenario_earthquake();
+        crci_node::crisis::scenario_conflict();
+        crci_node::crisis::scenario_hazmat();
 
         // ── Replay protection test ───────────────────────────────────
         println!("\n╔══════════════════════════════════════════════╗");
@@ -1294,7 +1295,7 @@ async fn main() {
             .await
             .unwrap_or_else(|_| panic!("Failed to bind 8080"));
         println!("API server listening on 0.0.0.0:8080");
-        if let Err(e) = axum::serve(listener, crci_core::api::build_router(state_clone)).await {
+        if let Err(e) = axum::serve(listener, crci_node::api::build_router(state_clone)).await {
             eprintln!("API server error: {}", e);
         }
     });

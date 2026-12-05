@@ -179,7 +179,7 @@ LoRa transports are interface stubs). Known gaps are tracked in [docs/threat-mod
 
 | Path | Contents |
 |---|---|
-| `crates/crci-core` | Protocol library: runtime, reputation, replay filter, cryptography, storage, transports, API |
+| `crates/crci-core` | Protocol library: runtime, reputation, replay filter, cryptography, storage, transports |
 | `crates/crci-node` | CLI node, integration tests, benchmark harnesses |
 | `crci-android` | Android app using the Rust core through UniFFI |
 | `web/dashboard` | React dashboard for a node's HTTP API |

@@ -18,7 +18,7 @@ use tokio::sync::broadcast;
 use uuid::Uuid;
 
 use crate::api_types::*;
-use crate::merkle::DivergenceAlert;
+use crci_core::merkle::DivergenceAlert;
 
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
@@ -561,7 +561,7 @@ async fn openapi_handler(
 }
 
 async fn metrics_handler() -> impl IntoResponse {
-    let prometheus_text = crate::ffi::metrics_snapshot();
+    let prometheus_text = crci_core::ffi::metrics_snapshot();
     (
         [(header::CONTENT_TYPE, "text/plain; version=0.0.4")],
         prometheus_text,

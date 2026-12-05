@@ -6,6 +6,13 @@ git history; `git log` is the complete record.
 
 ## [Unreleased]
 
+### Changed
+- `crci-core` no longer contains the HTTP API or the demo, stress, chaos and benchmark code: they moved to the
+  library target of `crci-node`, and `axum`, `tower`, `tower-http`, `clap` and `uuid` are no longer
+  dependencies of the protocol library that the Android app links. The Kotlin binding generator is built with
+  `--features bindgen` (`bindings/kotlin/generate.sh` does this). Module paths change from `crci_core::api` etc.
+  to `crci_node::api` etc.; the protocol and the wire format are unchanged.
+
 ### Security
 - Anti-entropy keeps recovering lost messages when a node tracks more than 256 origins. Before, a digest listed the
   256 origins with the highest sequence numbers, which a signer chooses, and an answer carried the first 16

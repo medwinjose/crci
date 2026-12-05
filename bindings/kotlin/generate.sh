@@ -25,7 +25,7 @@ TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "${TMP_DIR}"' EXIT
 
 # Run the uniffi-bindgen binary (package name comes from crates/crci-core/uniffi.toml)
-cargo run -p crci-core --bin uniffi-bindgen -- \
+cargo run -p crci-core --features bindgen --bin uniffi-bindgen -- \
   generate \
   --library "${LIB_PATH}" \
   --language kotlin \

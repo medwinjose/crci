@@ -1,6 +1,6 @@
-use crate::mesh::MeshSimulator;
-use crate::message::{Message, Signal, Visibility};
-use crate::transport::SharedInbox;
+use crci_core::mesh::MeshSimulator;
+use crci_core::message::{Message, Signal, Visibility};
+use crci_core::transport::SharedInbox;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
@@ -147,8 +147,8 @@ pub fn test_signature_forgery() {
     println!("║  STRESS TEST 3 — Signature Forgery Attempt  ║");
     println!("╚══════════════════════════════════════════════╝");
 
-    use crate::identity::Identity;
-    use crate::runtime::WireMessage;
+    use crci_core::identity::Identity;
+    use crci_core::runtime::WireMessage;
 
     let inbox: SharedInbox = Arc::new(Mutex::new(HashMap::new()));
     let mut sim = MeshSimulator::new();

@@ -553,13 +553,10 @@ dependencies = [
  "aes-gcm",
  "argon2",
  "async-trait",
- "axum",
  "bincode",
- "clap",
  "crci-core",
  "ed25519-dalek",
  "futures",
- "http-body-util",
  "log",
  "rand 0.8.6",
  "serde",
@@ -570,10 +567,7 @@ dependencies = [
  "thiserror 2.0.18",
  "tokio",
  "tokio-util",
- "tower 0.4.13",
- "tower-http",
  "uniffi",
- "uuid",
 ]
 
 [[package]]

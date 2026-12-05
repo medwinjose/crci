@@ -1,7 +1,7 @@
 # ADR 005: Cargo Workspace Split (`crci-core` / `crci-node`)
 
 - **Date:** 2026-09-12
-- **Status:** Accepted, partially realised
+- **Status:** Accepted
 
 ## Context
 
@@ -18,6 +18,11 @@ Split into a Cargo workspace:
 ## Consequences
 
 - Tests and benchmarks live in `crci-node` and depend on `crci-core` only through its public API.
-- **Not yet achieved:** `crci-core` still contains the Axum HTTP API (`api.rs`) and the simulation and
-  demo modules, and depends on `axum`, `tower-http`, `clap` and `tokio` (full). These are therefore still
-  compiled into the Android library. Moving them into `crci-node` (or behind a feature) remains to be done.
+- The HTTP API (`api.rs`, `api_types.rs`) and the demo, stress, chaos and benchmark code
+  (`bench.rs`, `bench_extended.rs`, `stress.rs`, `chaos.rs`, `crisis.rs`, `byzantine_behavior.rs`) live in the
+  library target of `crci-node`, so `axum`, `tower` and `uuid` are no longer dependencies of `crci-core` and the
+  Android library does not carry a web server. `clap` is reached only through the `bindgen` feature (the
+  Kotlin binding generator), which is off by default. `tokio` stays because the runtime and the TCP transport
+  use it; its feature set is still `full`.
+- The in-process simulator (`mesh.rs`) and the application pipeline (`integration.rs`) stay in `crci-core`:
+  the node and many tests use them and they have no heavy dependencies.

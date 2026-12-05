@@ -35,7 +35,7 @@ async fn main() {
         generate_id()
     };
 
-    match crci_core::byzantine_behavior::run_byzantine_behavior(
+    match crci_node::byzantine_behavior::run_byzantine_behavior(
         &args.target,
         &my_node_id,
         &args.mode,

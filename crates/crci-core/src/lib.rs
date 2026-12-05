@@ -1,14 +1,7 @@
 #![allow(clippy::double_must_use)]
 
 pub mod aeda;
-pub mod api;
-pub mod api_types;
 pub mod battery;
-pub mod bench;
-pub mod bench_extended;
-pub mod byzantine_behavior;
-pub mod chaos;
-pub mod crisis;
 pub mod discovery;
 pub mod error;
 pub mod ffi;
@@ -24,7 +17,6 @@ pub mod routing;
 pub mod runtime;
 pub mod security;
 pub mod storage;
-pub mod stress;
 pub mod sybil;
 pub mod transport;
 pub mod ttl;

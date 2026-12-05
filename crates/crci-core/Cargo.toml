@@ -9,6 +9,14 @@ edition = "2021"
 # Activated automatically during `cargo test --all` via the dev-dependency
 # self-reference below.
 test-utils = []
+# bindgen: builds the Kotlin binding generator (pulls in a command-line parser).
+# Off by default so the Android library does not carry it.
+bindgen = ["uniffi/cli"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["bindgen"]
 
 [lib]
 name = "crci_core"
@@ -24,25 +32,19 @@ serde_json = "1"
 aes-gcm = "0.10"
 tokio = { version = "1", features = ["full"] }
 tokio-util = "0.7"
-axum = { version = "0.7", features = ["ws"] }
-tower = { version = "0.4", features = ["util"] }
-tower-http = { version = "0.5", features = ["cors"] }
-clap = { version = "4", features = ["derive"] }
-uuid = { version = "1.23.2", features = ["v4"] }
 async-trait = "0.1.89"
 futures = "0.3.32"
 log = "0.4.32"
 thiserror = "2.0.18"
 argon2 = "0.5.3"
 bincode = "1"
-uniffi = { version = "0.28", features = ["build", "cli"] }
+uniffi = { version = "0.28", features = ["build"] }
 socket2 = { version = "0.5", features = ["all"] }
 
 [build-dependencies]
 uniffi = { version = "0.28", features = ["build"] }
 
 [dev-dependencies]
-http-body-util = "0.1"
 tempfile = "3.27.0"
 # Self-reference with test-utils feature so integration tests in tests/ can
 # access write_raw_for_nonce_test and read_all_nonces_for_test.

@@ -11,12 +11,12 @@
 //! All benchmarks use deterministic seed 42 where randomness is needed.
 //! All results are reproducible.
 
-use crate::aeda::{AedaEngine, RescueEvent};
-use crate::discovery::{Beacon, DiscoveryEngine};
-use crate::integration::{GossipPipeline, MessageKind, PipelineMessage};
-use crate::security::{PriorityMessageQueue, ProtocolMessageKind, QueuedMessage};
-use crate::ttl::{StoredMessage, TtlStore};
-use crate::validation::RateLimiter;
+use crci_core::aeda::{AedaEngine, RescueEvent};
+use crci_core::discovery::{Beacon, DiscoveryEngine};
+use crci_core::integration::{GossipPipeline, MessageKind, PipelineMessage};
+use crci_core::security::{PriorityMessageQueue, ProtocolMessageKind, QueuedMessage};
+use crci_core::ttl::{StoredMessage, TtlStore};
+use crci_core::validation::RateLimiter;
 use std::time::Instant;
 
 // ── Deterministic LCG (same as bench.rs pattern) ─────────────────

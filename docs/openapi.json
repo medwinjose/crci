@@ -3,7 +3,7 @@
   "info": {
     "title": "CRCI Node API",
     "version": "2.1.0",
-    "description": "HTTP and WebSocket API served by crci-node on port 8080 (crates/crci-core/src/api.rs). This file is also served at /api/v1/openapi.json; the node reads it from docs/openapi.json relative to its working directory."
+    "description": "HTTP and WebSocket API served by crci-node on port 8080 (crates/crci-node/src/api.rs). This file is also served at /api/v1/openapi.json; the node reads it from docs/openapi.json relative to its working directory."
   },
   "servers": [
     {

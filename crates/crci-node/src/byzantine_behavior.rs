@@ -1,6 +1,6 @@
-use crate::identity::Identity;
-use crate::message::{Message, MessageType, Signal, Visibility};
-use crate::runtime::WireMessage;
+use crci_core::identity::Identity;
+use crci_core::message::{Message, MessageType, Signal, Visibility};
+use crci_core::runtime::WireMessage;
 use std::time::Duration;
 use tokio::time::sleep;
 
@@ -9,10 +9,14 @@ async fn send_msg(
     target: &str,
     key: &Identity,
     msg: &WireMessage,
-) -> Result<(), crate::transport::TransportError> {
-    crate::transport::tcp::send_authenticated(target, &key.signing_key, std::slice::from_ref(msg))
-        .await
-        .map(|_| ())
+) -> Result<(), crci_core::transport::TransportError> {
+    crci_core::transport::tcp::send_authenticated(
+        target,
+        &key.signing_key,
+        std::slice::from_ref(msg),
+    )
+    .await
+    .map(|_| ())
 }
 
 /// A message from `origin`, signed with `key`.
