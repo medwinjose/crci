@@ -1144,6 +1144,10 @@ public object FfiConverterString: FfiConverter<String, RustBuffer.ByValue> {
 
 
 data class FfiNodeConfig (
+    /**
+     * Human-readable label of the node. Not its ID: the node ID is derived from the key the
+     * node generates at start.
+     */
     var `nodeId`: kotlin.String, 
     var `listenAddr`: kotlin.String, 
     var `maxPeers`: kotlin.UInt
