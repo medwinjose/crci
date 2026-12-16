@@ -2,7 +2,7 @@
 
 | Document | What it covers |
 |---|---|
-| [architecture.md](architecture.md) | Code layout, the message path (in-process and TCP), modules, binaries, build features. Diagram: [architecture/crci-architecture.png](architecture/crci-architecture.png). |
+| [architecture.md](architecture.md) | Code layout, the message path (in-process and TCP), modules, binaries, build features. Diagram: [architecture/crci-architecture.svg](architecture/crci-architecture.svg). |
 | [threat-model.md](threat-model.md) | Adversary model, defences that exist, known gaps. |
 | [benchmarks.md](benchmarks.md) | Every recorded measurement, with harness, command and raw data. |
 | [formal-verification.md](formal-verification.md) | The TLA+ models, TLC's results, how they are tied to the code, and what they leave out. |

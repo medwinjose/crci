@@ -48,7 +48,7 @@ CRCI moves misbehaviour isolation **into the gossip layer itself** and makes it 
 
 ## Architecture
 
-[![CRCI node architecture: neighbour nodes and the Android app enter through crci-core, where NodeRuntime applies six checks in order; failed duplicate, signature and replay checks cost the neighbour a strike in the local reputation](docs/architecture/crci-architecture.png)](docs/architecture/crci-architecture.png)
+[![CRCI node architecture: neighbour nodes and the Android app enter through crci-core, where NodeRuntime applies six checks in order; failed duplicate, signature and replay checks cost the neighbour a strike in the local reputation](docs/architecture/crci-architecture.svg)](docs/architecture/crci-architecture.svg)
 
 Every incoming message, in-process or over TCP, passes through the same checks in `NodeRuntime`. A violation
 the node can verify by itself costs the sending neighbour 0.15 reputation; over-budget and stale messages are

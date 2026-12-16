@@ -3,8 +3,8 @@
 This page describes the code as it is today. Where the code differs from the design in the preprint, the
 difference is stated and marked as planned work.
 
-Diagram: [`architecture/crci-architecture.png`](architecture/crci-architecture.png)
-(source: `architecture/crci-architecture.html`).
+Diagram: [`architecture/crci-architecture.svg`](architecture/crci-architecture.svg)
+(source: `architecture/crci-architecture.html`; PNG copy beside it).
 
 ## Repository layout
 
