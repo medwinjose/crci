@@ -3,15 +3,15 @@
 This page describes the code as it is today. Where the code differs from the design in the preprint, the
 difference is stated and marked as planned work.
 
-Diagram: [`architecture/crci-architecture.html`](architecture/crci-architecture.html)
-(PNG export: `architecture/crci-architecture.png`).
+Diagram: [`architecture/crci-architecture.png`](architecture/crci-architecture.png)
+(source: `architecture/crci-architecture.html`).
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `crates/crci-core/` | Library crate: protocol logic, reputation, replay filter, cryptography, storage, transports, the Axum HTTP API, UniFFI exports, and in-process simulation/demo code. Built as `lib` and `cdylib`. |
-| `crates/crci-node/` | Binary crate: the `crci-node` CLI, helper binaries, integration tests and benchmark harnesses. |
+| `crates/crci-core/` | Library crate: protocol logic, reputation, replay filter, cryptography, storage, transports, UniFFI exports and the in-process mesh simulator. Built as `lib` and `cdylib`. |
+| `crates/crci-node/` | The `crci-node` CLI, the Axum HTTP API, demo code, helper binaries, integration tests and benchmark harnesses. |
 | `crci-android/` | Jetpack Compose demo app that calls `crci-core` through UniFFI-generated Kotlin bindings. |
 | `bindings/kotlin/generate.sh` | Regenerates those Kotlin bindings. |
 | `web/dashboard/` | React + Vite dashboard that reads a node's HTTP API and WebSocket feeds. |

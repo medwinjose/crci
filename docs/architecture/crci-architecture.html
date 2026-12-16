@@ -1,356 +1,196 @@
 <!DOCTYPE html>
+<!-- Source of crci-architecture.png. Export after a change (1000 x 1024 at 2x):
+     msedge --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1000,1024
+            --screenshot=<absolute path>/crci-architecture.png file:///<absolute path>/crci-architecture.html -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRCI Architecture Diagram</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" integrity="sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/" crossorigin="anonymous"></script>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'JetBrains Mono', monospace; background: #020617; min-height: 100vh; padding: 2rem; color: white; }
-    .container { max-width: 1220px; margin: 0 auto; }
-    .header { margin-bottom: 2rem; }
-    .header-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
-    .pulse-dot { width: 12px; height: 12px; background: #22d3ee; border-radius: 50%; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; }
-    .subtitle { color: #94a3b8; font-size: 0.875rem; margin-left: 1.75rem; }
-    .diagram-container { background: rgba(15, 23, 42, 0.5); border-radius: 1rem; border: 1px solid #1e293b; padding: 1.5rem; overflow-x: auto; }
-    svg { width: 100%; min-width: 1050px; display: block; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem; }
-    .card { background: rgba(15, 23, 42, 0.5); border-radius: 0.75rem; border: 1px solid #1e293b; padding: 1.25rem; }
-    .card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
-    .card-dot { width: 8px; height: 8px; border-radius: 50%; }
-    .card-dot.cyan { background: #22d3ee; }
-    .card-dot.emerald { background: #34d399; }
-    .card-dot.violet { background: #a78bfa; }
-    .card-dot.amber { background: #fbbf24; }
-    .card-dot.rose { background: #fb7185; }
-    .card h3 { font-size: 0.875rem; font-weight: 600; }
-    .card ul { list-style: none; color: #94a3b8; font-size: 0.75rem; }
-    .card li { margin-bottom: 0.375rem; }
-    .footer { text-align: center; margin-top: 1.5rem; color: #475569; font-size: 0.75rem; }
-    .toolbar { display: flex; gap: 0.5rem; margin-left: auto; flex-shrink: 0; align-items: center; }
-    .toolbar-toggle { background: transparent; border: none; color: #475569; cursor: pointer; font-size: 1.25rem; line-height: 1; padding: 0.25rem 0.5rem; border-radius: 0.375rem; transition: color 0.2s, background 0.2s; }
-    .toolbar-toggle:hover { color: #94a3b8; background: rgba(30, 41, 59, 0.5); }
-    .toolbar-actions { display: none; gap: 0.5rem; }
-    .toolbar.expanded .toolbar-actions { display: flex; }
-    .toolbar-actions button { background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; color: #94a3b8; padding: 0.375rem 0.75rem; border-radius: 0.375rem; font-family: inherit; font-size: 0.75rem; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-    .toolbar-actions button:hover { background: rgba(51, 65, 85, 0.8); color: white; border-color: #475569; }
-    @media print { body { background: #020617; padding: 1rem; } .toolbar { display: none !important; } }
-  </style>
+<meta charset="utf-8">
+<title>CRCI node architecture</title>
+<style>
+  body { margin: 0; background: #fff; }
+  svg { display: block; width: 100%; max-width: 1000px; margin: 0 auto; }
+  text { font: 14px "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif; fill: #4b5a6b; }
+  .title { font-size: 23px; font-weight: 600; fill: #233142; }
+  .group { font-size: 16px; font-weight: 600; fill: #233142; }
+  .name { font-size: 15.5px; font-weight: 600; fill: #233142; }
+  .value { font-weight: 600; fill: #233142; text-anchor: end; }
+  .mid { text-anchor: middle; }
+  rect { rx: 8px; stroke-width: 1.25; }
+  .core { fill: #f4f7fb; stroke: #c6d3e3; }
+  .node { fill: #faf7f1; stroke: #e0d5c0; }
+  .panel { fill: #fff; stroke: #c6d3e3; }
+  .outside { fill: #fff; stroke: #b4bfcc; }
+  .blue { fill: #e6eef8; stroke: #b3c7e0; }
+  .sand { fill: #f4ecdd; stroke: #d9c9a8; }
+  .rose { fill: #fae9e8; stroke: #e3bcb9; }
+  .green { fill: #e5f2ea; stroke: #aed0bb; }
+  line { stroke: #7d8b9b; stroke-width: 1.6; }
+  .strike { stroke: #b9655f; }
+  .striketext { fill: #a14f49; }
+  .rule { stroke: #e3bcb9; stroke-width: 1.25; }
+</style>
 </head>
 <body>
-  <div class="container" id="report-container">
-    <div class="header">
-      <div class="header-row">
-        <div class="pulse-dot"></div>
-        <h1>CRCI Architecture</h1>
-        <div class="toolbar">
-          <div class="toolbar-actions">
-            <button onclick="copyAsImage(this)">📋 Copy</button>
-            <button onclick="downloadPNG(this)">🖼️ PNG</button>
-            <button onclick="downloadPDF(this)">📄 PDF</button>
-          </div>
-          <button class="toolbar-toggle" onclick="this.parentElement.classList.toggle('expanded')" title="Export options" aria-label="Export options">⋯</button>
-        </div>
-      </div>
-      <p class="subtitle">Local misbehaving-peer isolation · v2.1.0 · how the code is wired today, including known gaps</p>
-    </div>
+<svg viewBox="0 0 1000 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">CRCI node architecture</title>
+<desc id="d">Neighbour nodes reach the TCP transport and the Android app reaches the UniFFI bindings, both in the crci-core
+library. Both lead to NodeRuntime, which applies six checks in order: ban list, duplicate check, neighbour budget,
+signature and identity, author budget, replay window. The duplicate, signature and replay checks can cost the sending
+neighbour a strike in this node's local reputation, which feeds the ban list. The crci-node program runs the TCP node
+and serves the HTTP and WebSocket API to the web dashboard.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7d8b9b"/></marker>
+  <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b9655f"/></marker>
+</defs>
 
-    <div class="diagram-container">
-      <svg viewBox="0 0 1120 1060" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
-        <defs>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
-          </pattern>
-          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
-          </marker>
-          <marker id="arrowred" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444"/>
-          </marker>
-          <marker id="arrowrose" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#fb7185"/>
-          </marker>
-        </defs>
-        <rect width="1120" height="1060" fill="url(#grid)"/>
+<text class="title" x="20" y="36">CRCI node architecture</text>
+<text x="20" y="59">Each node checks every message itself and judges each neighbour on its own.</text>
 
-        <!-- ── Clients ─────────────────────────────────────────── -->
-        <text x="60" y="20" fill="#64748b" font-size="9" font-weight="600">OUTSIDE THE PROCESS</text>
-        <rect x="60" y="30" width="220" height="76" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-        <text x="170" y="56" fill="white" font-size="11" font-weight="600" text-anchor="middle">Web Dashboard</text>
-        <text x="170" y="72" fill="#94a3b8" font-size="8" text-anchor="middle">web/dashboard · React + Vite</text>
-        <text x="170" y="86" fill="#94a3b8" font-size="8" text-anchor="middle">reads one node's HTTP + WS API</text>
+<!-- Outside the node -->
+<rect class="outside" x="36" y="80" width="428" height="64"/>
+<text class="name mid" x="250" y="107">Neighbour nodes</text>
+<text class="mid" x="250" y="128">Other crci-node processes</text>
+<rect class="outside" x="528" y="80" width="188" height="64"/>
+<text class="name mid" x="622" y="107">Android app</text>
+<text class="mid" x="622" y="128">Demo, no networking</text>
+<rect class="outside" x="768" y="80" width="196" height="64"/>
+<text class="name mid" x="866" y="107">Web dashboard</text>
+<text class="mid" x="866" y="128">React</text>
 
-        <rect x="300" y="30" width="220" height="76" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-        <text x="410" y="56" fill="white" font-size="11" font-weight="600" text-anchor="middle">Other crci-node peers</text>
-        <text x="410" y="72" fill="#94a3b8" font-size="8" text-anchor="middle">or --send / --byzantine clients</text>
-        <text x="410" y="86" fill="#94a3b8" font-size="8" text-anchor="middle">TCP: mutually authenticated, not encrypted</text>
+<!-- Crates -->
+<rect class="core" x="20" y="184" width="712" height="792"/>
+<text class="group" x="36" y="213">crci-core</text><text x="112" y="213">protocol library</text>
+<rect class="node" x="752" y="184" width="228" height="792"/>
+<text class="group" x="768" y="213">crci-node</text>
 
-        <rect x="760" y="30" width="300" height="76" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-        <text x="910" y="56" fill="white" font-size="11" font-weight="600" text-anchor="middle">Android demo app</text>
-        <text x="910" y="72" fill="#94a3b8" font-size="8" text-anchor="middle">crci-android · Kotlin / Compose</text>
-        <text x="910" y="86" fill="#94a3b8" font-size="8" text-anchor="middle">calls the library via UniFFI · no network transport</text>
+<!-- Entry points -->
+<rect class="blue" x="36" y="230" width="428" height="70"/>
+<text class="name mid" x="250" y="259">TCP transport</text>
+<text class="mid" x="250" y="281">Ed25519 handshake, signed frames, limits per address</text>
+<rect class="blue" x="528" y="230" width="188" height="70"/>
+<text class="name mid" x="622" y="259">UniFFI bindings</text>
+<text class="mid" x="622" y="281">Kotlin calls into Rust</text>
+<rect class="sand" x="768" y="230" width="196" height="70"/>
+<text class="name mid" x="866" y="259">HTTP and WebSocket</text>
+<text class="mid" x="866" y="281">Status, messages, metrics</text>
 
-        <!-- ── crci-node binary ───────────────────────────────── -->
-        <rect x="500" y="132" width="320" height="96" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
-        <text x="660" y="154" fill="white" font-size="12" font-weight="600" text-anchor="middle">crci-node (binary crate)</text>
-        <text x="660" y="172" fill="#94a3b8" font-size="8" text-anchor="middle">clap CLI · Tokio · HTTP API on :8080</text>
-        <text x="660" y="186" fill="#94a3b8" font-size="8" text-anchor="middle">--listen · --send · --byzantine · no args = demo</text>
-        <text x="660" y="200" fill="#94a3b8" font-size="8" text-anchor="middle">every 5 s: severity-median check</text>
-        <text x="660" y="214" fill="#94a3b8" font-size="8" text-anchor="middle">→ outlier counter only (reputation unchanged)</text>
+<line x1="250" y1="145" x2="250" y2="229" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="622" y1="145" x2="622" y2="229" marker-end="url(#a)"/>
+<line x1="866" y1="145" x2="866" y2="229" marker-end="url(#a)"/>
+<text x="262" y="169">TCP, signed but not encrypted</text>
+<text x="634" y="169">in-process</text>
+<text x="878" y="169">port 8080</text>
 
-        <!-- ── crci-core frame ────────────────────────────────── -->
-        <rect x="40" y="260" width="1040" height="770" rx="14" fill="rgba(167,139,250,0.04)" stroke="#a78bfa" stroke-width="1" stroke-dasharray="8,4"/>
-        <text x="56" y="282" fill="#a78bfa" font-size="10" font-weight="600">crci-core/ — Rust library (lib + cdylib)</text>
+<!-- NodeRuntime -->
+<rect class="panel" x="36" y="340" width="680" height="522"/>
+<text class="group" x="52" y="369">NodeRuntime</text><text x="166" y="369">the same checks, in this order, for every message</text>
+<line x1="250" y1="301" x2="250" y2="339" marker-end="url(#a)"/>
+<line x1="622" y1="301" x2="622" y2="339" marker-end="url(#a)"/>
 
-        <!-- Network path -->
-        <rect x="60" y="300" width="440" height="320" rx="8" fill="rgba(251,191,36,0.05)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4,4"/>
-        <text x="72" y="318" fill="#fbbf24" font-size="9" font-weight="600">TCP NODE — crci-node --listen (main.rs)</text>
+<rect class="blue" x="52" y="384" width="412" height="54"/>
+<text class="name" x="68" y="407">Ban list</text>
+<text x="68" y="427">Frames from a banned neighbour are dropped</text>
+<rect class="rose" x="52" y="452" width="412" height="54"/>
+<text class="name" x="68" y="475">Duplicate check</text>
+<text x="68" y="495">The same message again from the same neighbour</text>
+<rect class="blue" x="52" y="520" width="412" height="54"/>
+<text class="name" x="68" y="543">Neighbour budget</text>
+<text x="68" y="563">20 new messages, then 20 per second</text>
+<rect class="rose" x="52" y="588" width="412" height="54"/>
+<text class="name" x="68" y="611">Signature and identity</text>
+<text x="68" y="631">Invalid signature, or author ID not from the signing key</text>
+<rect class="blue" x="52" y="656" width="412" height="54"/>
+<text class="name" x="68" y="679">Author budget</text>
+<text x="68" y="699">20 new messages, then 5 per second</text>
+<rect class="rose" x="52" y="724" width="412" height="54"/>
+<text class="name" x="68" y="747">Replay window</text>
+<text x="68" y="767">The same neighbour reuses one of the last 64 numbers</text>
+<rect class="green" x="52" y="792" width="412" height="54"/>
+<text class="name" x="68" y="815">Accepted</text>
+<text x="68" y="835">Delivered on this node and relayed to its neighbours</text>
 
-        <rect x="80" y="335" width="400" height="80" rx="6" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
-        <text x="280" y="358" fill="white" font-size="11" font-weight="600" text-anchor="middle">TcpTransport</text>
-        <text x="280" y="374" fill="#94a3b8" font-size="8" text-anchor="middle">transport/tcp.rs · 4-byte length + JSON · ≤ 1 MiB · ≤ 100 connections</text>
-        <text x="280" y="388" fill="#94a3b8" font-size="8" text-anchor="middle">Ed25519 challenge-response · frames signed per session</text>
-        <text x="280" y="402" fill="#94a3b8" font-size="8" text-anchor="middle">sender = node ID derived from the proved key · no encryption</text>
+<line x1="250" y1="438" x2="250" y2="452" marker-end="url(#a)"/>
+<line x1="250" y1="506" x2="250" y2="520" marker-end="url(#a)"/>
+<line x1="250" y1="574" x2="250" y2="588" marker-end="url(#a)"/>
+<line x1="250" y1="642" x2="250" y2="656" marker-end="url(#a)"/>
+<line x1="250" y1="710" x2="250" y2="724" marker-end="url(#a)"/>
+<line x1="250" y1="778" x2="250" y2="792" marker-end="url(#a)"/>
 
-        <path d="M 480 371 L 556 371" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <text x="511" y="385" fill="#94a3b8" font-size="7">signed</text>
+<!-- Reputation -->
+<rect class="rose" x="528" y="384" width="172" height="462"/>
+<text class="name" x="542" y="415">Local reputation</text>
+<text x="542" y="441">One score for each</text>
+<text x="542" y="461">neighbour, kept by</text>
+<text x="542" y="481">this node alone</text>
+<line class="rule" x1="542" y1="504" x2="686" y2="504"/>
+<text x="542" y="538">Start</text><text class="value" x="686" y="538">0.50</text>
+<text x="542" y="574">Each strike</text><text class="value" x="686" y="574">−0.15</text>
+<text x="542" y="610">Banned below</text><text class="value" x="686" y="610">0.10</text>
+<text x="542" y="646">Each 300 s</text><text class="value" x="686" y="646">+0.15</text>
+<text x="542" y="682">Readmitted at</text><text class="value" x="686" y="682">0.25</text>
+<line class="rule" x1="542" y1="708" x2="686" y2="708"/>
+<text x="542" y="742">Three strikes within</text>
+<text x="542" y="762">100 s always ban</text>
+<text x="542" y="796">No voting and no</text>
+<text x="542" y="816">global state</text>
 
-        <rect x="80" y="480" width="400" height="100" rx="6" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
-        <text x="280" y="503" fill="white" font-size="11" font-weight="600" text-anchor="middle">GossipPipeline</text>
-        <text x="280" y="519" fill="#94a3b8" font-size="8" text-anchor="middle">integration.rs</text>
-        <text x="280" y="533" fill="#94a3b8" font-size="8" text-anchor="middle">runs on messages NodeRuntime has accepted</text>
-        <text x="280" y="547" fill="#94a3b8" font-size="8" text-anchor="middle">AEDA · panic cooldown · duplicate/TTL · battery · rate limit</text>
-        <text x="280" y="565" fill="#fbbf24" font-size="8" text-anchor="middle">application handling only — never strikes</text>
+<line class="strike" x1="527" y1="411" x2="465" y2="411" marker-end="url(#s)"/>
+<line class="strike" x1="465" y1="479" x2="527" y2="479" marker-end="url(#s)"/>
+<line class="strike" x1="465" y1="615" x2="527" y2="615" marker-end="url(#s)"/>
+<line class="strike" x1="465" y1="751" x2="527" y2="751" marker-end="url(#s)"/>
+<text class="mid striketext" x="496" y="403">ban</text>
+<text class="mid striketext" x="496" y="471">strike</text>
+<text class="mid striketext" x="496" y="607">strike</text>
+<text class="mid striketext" x="496" y="743">strike</text>
 
-        <text x="280" y="604" fill="#94a3b8" font-size="8" text-anchor="middle">field checks before NodeRuntime · relays + digest sync (anti-entropy) with dialed peers</text>
-        <path d="M 558 735 L 520 735 L 520 530 L 483 530" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <text x="526" y="590" fill="#94a3b8" font-size="7" transform="rotate(90 526 590)">delivered</text>
+<!-- Supporting modules -->
+<rect class="blue" x="36" y="878" width="216" height="82"/>
+<text class="name" x="52" y="904">Identity</text>
+<text x="52" y="926">Node ID is a hash of the</text>
+<text x="52" y="945">Ed25519 public key</text>
+<rect class="blue" x="268" y="878" width="216" height="82"/>
+<text class="name" x="284" y="904">Re-synchronisation</text>
+<text x="284" y="926">Signed digest, then up to</text>
+<text x="284" y="945">16 missed messages</text>
+<rect class="blue" x="500" y="878" width="216" height="82"/>
+<text class="name" x="516" y="904">Encrypted storage</text>
+<text x="516" y="926">AES-256-GCM, with a key</text>
+<text x="516" y="945">derived by Argon2id</text>
 
-        <!-- API -->
-        <rect x="60" y="645" width="440" height="80" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
-        <text x="280" y="669" fill="white" font-size="11" font-weight="600" text-anchor="middle">HTTP + WebSocket API</text>
-        <text x="280" y="685" fill="#94a3b8" font-size="8" text-anchor="middle">api.rs · Axum · port 8080 · 15 routes (docs/openapi.json)</text>
-        <text x="280" y="699" fill="#94a3b8" font-size="8" text-anchor="middle">/metrics in Prometheus text format (metrics.rs)</text>
-        <text x="280" y="713" fill="#94a3b8" font-size="8" text-anchor="middle">/chain/head on the TCP node = the node's Merkle chain head</text>
+<!-- crci-node -->
+<rect class="sand" x="768" y="340" width="196" height="234"/>
+<text class="name" x="784" y="369">TCP node</text>
+<text x="784" y="397">Listens for neighbours</text>
+<text x="784" y="425">Passes each message</text>
+<text x="784" y="445">to NodeRuntime</text>
+<text x="784" y="473">Relays what it accepts</text>
+<text x="784" y="501">Asks neighbours for</text>
+<text x="784" y="521">missed messages</text>
+<text x="784" y="549">Can keep its key in a file</text>
+<rect class="sand" x="768" y="590" width="196" height="128"/>
+<text class="name" x="784" y="619">Demos</text>
+<text x="784" y="647">Crisis, stress and chaos</text>
+<text x="784" y="667">scenarios that run in</text>
+<text x="784" y="687">one process</text>
+<rect class="sand" x="768" y="734" width="196" height="128"/>
+<text class="name" x="784" y="763">Adversary clients</text>
+<text x="784" y="791">Replays, floods and</text>
+<text x="784" y="811">forged signatures to</text>
+<text x="784" y="831">test the checks</text>
+<rect class="sand" x="768" y="878" width="196" height="82"/>
+<text class="name" x="784" y="904">Benchmarks</text>
+<text x="784" y="926">Cargo benches and the</text>
+<text x="784" y="945">mesh simulation</text>
+<line x1="866" y1="339" x2="866" y2="301" marker-end="url(#a)"/>
+<line x1="767" y1="457" x2="717" y2="457" marker-end="url(#a)"/>
 
-        <!-- Supporting modules -->
-        <rect x="60" y="745" width="440" height="265" rx="8" fill="rgba(148,163,184,0.04)" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
-        <text x="72" y="763" fill="#94a3b8" font-size="9" font-weight="600">SUPPORTING MODULES</text>
-
-        <rect x="80" y="775" width="195" height="105" rx="6" fill="rgba(76,29,149,0.3)" stroke="#a78bfa" stroke-width="1.5"/>
-        <text x="177" y="797" fill="white" font-size="10" font-weight="600" text-anchor="middle">Storage</text>
-        <text x="177" y="813" fill="#94a3b8" font-size="7.5" text-anchor="middle">storage/encrypted.rs</text>
-        <text x="177" y="827" fill="#94a3b8" font-size="7.5" text-anchor="middle">AES-256-GCM</text>
-        <text x="177" y="841" fill="#94a3b8" font-size="7.5" text-anchor="middle">Argon2id key derivation</text>
-        <text x="177" y="861" fill="#64748b" font-size="7" text-anchor="middle">not wired to the CLI yet</text>
-
-        <rect x="285" y="775" width="195" height="105" rx="6" fill="rgba(76,29,149,0.3)" stroke="#a78bfa" stroke-width="1.5"/>
-        <text x="382" y="797" fill="white" font-size="10" font-weight="600" text-anchor="middle">FFI</text>
-        <text x="382" y="813" fill="#94a3b8" font-size="7.5" text-anchor="middle">ffi.rs · UniFFI exports</text>
-        <text x="382" y="827" fill="#94a3b8" font-size="7.5" text-anchor="middle">start/stop node, peer count</text>
-        <text x="382" y="841" fill="#94a3b8" font-size="7.5" text-anchor="middle">panics → Kotlin exceptions</text>
-        <text x="382" y="861" fill="#64748b" font-size="7" text-anchor="middle">used by crci-android</text>
-
-        <rect x="80" y="890" width="195" height="105" rx="6" fill="rgba(30,41,59,0.6)" stroke="#475569" stroke-width="1.5"/>
-        <text x="177" y="912" fill="white" font-size="10" font-weight="600" text-anchor="middle">Stubs</text>
-        <text x="177" y="928" fill="#94a3b8" font-size="7.5" text-anchor="middle">ble.rs, lora.rs</text>
-        <text x="177" y="942" fill="#94a3b8" font-size="7.5" text-anchor="middle">return NotAvailable</text>
-        <text x="177" y="956" fill="#94a3b8" font-size="7.5" text-anchor="middle">wasm.rs: no engine linked</text>
-        <text x="177" y="976" fill="#64748b" font-size="7" text-anchor="middle">interfaces only</text>
-
-        <rect x="285" y="890" width="195" height="105" rx="6" fill="rgba(30,41,59,0.6)" stroke="#475569" stroke-width="1.5"/>
-        <text x="382" y="912" fill="white" font-size="10" font-weight="600" text-anchor="middle">Simulation + demo</text>
-        <text x="382" y="928" fill="#94a3b8" font-size="7.5" text-anchor="middle">mesh, node, discovery, aeda</text>
-        <text x="382" y="942" fill="#94a3b8" font-size="7.5" text-anchor="middle">bench, stress, chaos, crisis</text>
-        <text x="382" y="956" fill="#94a3b8" font-size="7.5" text-anchor="middle">byzantine_behavior (agent)</text>
-        <text x="382" y="976" fill="#64748b" font-size="7" text-anchor="middle">in-process, no real I/O</text>
-
-        <!-- Signed path -->
-        <rect x="540" y="300" width="520" height="710" rx="8" fill="rgba(251,113,133,0.05)" stroke="#fb7185" stroke-width="1" stroke-dasharray="4,4"/>
-        <text x="552" y="318" fill="#fb7185" font-size="9" font-weight="600">ISOLATION — NodeRuntime (runtime.rs), one path for every message</text>
-        <text x="552" y="332" fill="#94a3b8" font-size="7.5">TCP node · simulator · tests · benches · demo · Android FFI</text>
-
-        <rect x="560" y="350" width="380" height="42" rx="5" fill="rgba(30,41,59,0.7)" stroke="#94a3b8" stroke-width="1.2"/>
-        <text x="572" y="368" fill="white" font-size="9" font-weight="600">1  SharedInbox</text>
-        <text x="572" y="382" fill="#94a3b8" font-size="7.5">map of (sender, JSON WireMessage), filled from TCP or in-process</text>
-
-        <rect x="560" y="402" width="380" height="42" rx="5" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.2"/>
-        <text x="572" y="420" fill="white" font-size="9" font-weight="600">2  Ban list · duplicate message</text>
-        <text x="572" y="434" fill="#94a3b8" font-size="7.5">banned sender → drop · same key + ID: same sender → strike, other → ignored</text>
-
-        <rect x="560" y="454" width="380" height="42" rx="5" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.2"/>
-        <text x="572" y="472" fill="white" font-size="9" font-weight="600">3  Admission — sybil.rs</text>
-        <text x="572" y="486" fill="#94a3b8" font-size="7.5">token bucket per sender, 20 msgs, +20/s (also bounds signature checks)</text>
-
-        <rect x="560" y="506" width="380" height="42" rx="5" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.2"/>
-        <text x="572" y="524" fill="white" font-size="9" font-weight="600">4  Authenticity — runtime.rs, identity.rs</text>
-        <text x="572" y="538" fill="#94a3b8" font-size="7.5">bad signature, or origin ≠ ID of its key → drop + strike on the sender</text>
-
-        <rect x="560" y="558" width="380" height="42" rx="5" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.2"/>
-        <text x="572" y="576" fill="white" font-size="9" font-weight="600">5  Own echo</text>
-        <text x="572" y="590" fill="#94a3b8" font-size="7.5">this node's own message echoed after the seen cache cleared → drop, no strike</text>
-
-        <rect x="560" y="610" width="380" height="42" rx="5" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.2"/>
-        <text x="572" y="628" fill="white" font-size="9" font-weight="600">6  Origin budget</text>
-        <text x="572" y="642" fill="#94a3b8" font-size="7.5">20 new msgs per origin, +5/s · excess → drop, no strike</text>
-
-        <rect x="560" y="662" width="380" height="42" rx="5" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.2"/>
-        <text x="572" y="680" fill="white" font-size="9" font-weight="600">7  ReplayFilter — replay.rs</text>
-        <text x="572" y="694" fill="#94a3b8" font-size="7.5">W = 64 window · repeat from same sender → strike · too old → drop</text>
-
-        <rect x="560" y="714" width="380" height="42" rx="5" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.2"/>
-        <text x="572" y="732" fill="white" font-size="9" font-weight="600">✓  Accepted</text>
-        <text x="572" y="746" fill="#94a3b8" font-size="7.5">merkle.rs SHA-256 chain · AEDA · battery · TTL</text>
-
-        <!-- strike feedback -->
-        <line x1="940" y1="527" x2="1000" y2="527" stroke="#fb7185" stroke-width="1.2"/>
-        <line x1="940" y1="423" x2="1000" y2="423" stroke="#fb7185" stroke-width="1.2"/>
-        <line x1="940" y1="683" x2="1000" y2="683" stroke="#fb7185" stroke-width="1.2"/>
-        <line x1="1000" y1="423" x2="1000" y2="786" stroke="#fb7185" stroke-width="1.2" marker-end="url(#arrowrose)"/>
-        <text x="1008" y="600" fill="#fb7185" font-size="8" transform="rotate(90 1008 600)">strike −0.15</text>
-
-        <rect x="560" y="790" width="480" height="90" rx="6" fill="rgba(136,19,55,0.5)" stroke="#fb7185" stroke-width="1.5"/>
-        <text x="800" y="812" fill="white" font-size="11" font-weight="600" text-anchor="middle">Local reputation — sybil.rs</text>
-        <text x="800" y="830" fill="#94a3b8" font-size="8" text-anchor="middle">start 0.5 · strike −0.15 · banned below 0.1 → 3 strikes ban</text>
-        <text x="800" y="844" fill="#94a3b8" font-size="8" text-anchor="middle">recovery 0.0005/s (time only, cap 0.5) · 2 strikes in 300 s cap it at 0.18 · no idle decay</text>
-        <text x="800" y="858" fill="#94a3b8" font-size="8" text-anchor="middle">per neighbour, per node — no voting, no global state</text>
-        <path d="M 560 835 L 550 835 L 550 423 L 557 423" fill="none" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrowrose)"/>
-
-        <rect x="560" y="898" width="480" height="104" rx="6" fill="rgba(127,29,29,0.25)" stroke="#ef4444" stroke-width="1" stroke-dasharray="4,3"/>
-        <text x="572" y="916" fill="#ef4444" font-size="9" font-weight="600">KNOWN GAPS ON THIS PATH</text>
-        <text x="572" y="931" fill="#94a3b8" font-size="7.5">• identities are free: a banned peer can return with a new key pair</text>
-        <text x="572" y="944" fill="#94a3b8" font-size="7.5">• stale resends drop without a strike but each costs a signature check</text>
-        <text x="572" y="957" fill="#94a3b8" font-size="7.5">• the duplicate-ID cache is cleared at 1 792 entries</text>
-        <text x="572" y="970" fill="#94a3b8" font-size="7.5">• replays paced at ≥ 300 s are never banned (≤ 12 per hour)</text>
-        <text x="572" y="983" fill="#94a3b8" font-size="7.5">• state is bounded: a quiet origin can be forgotten and its old messages replayed</text>
-
-        <!-- ── Arrows from outside ────────────────────────────── -->
-        <path d="M 100 106 L 100 132 L 50 132 L 50 685 L 58 685" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <text x="106" y="128" fill="#94a3b8" font-size="8">HTTP / WS :8080</text>
-
-        <line x1="410" y1="106" x2="410" y2="333" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <text x="418" y="130" fill="#94a3b8" font-size="8">plaintext TCP</text>
-
-        <path d="M 510 228 L 510 360 L 483 360" fill="none" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
-        <text x="516" y="245" fill="#94a3b8" font-size="7">--listen</text>
-
-        <line x1="800" y1="228" x2="800" y2="348" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
-        <text x="806" y="240" fill="#94a3b8" font-size="7">no-args demo</text>
-        <text x="806" y="250" fill="#94a3b8" font-size="7">(in-process)</text>
-
-        <line x1="910" y1="106" x2="910" y2="348" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowhead)"/>
-        <text x="918" y="200" fill="#a78bfa" font-size="8">UniFFI · ffi.rs</text>
-        <text x="918" y="212" fill="#a78bfa" font-size="8">in-process only</text>
-
-        <!-- ── Legend ─────────────────────────────────────────── -->
-        <text x="60" y="1050" fill="#64748b" font-size="8">Solid boxes: implemented · grey: stubs or simulation · red dashed: known gap · stage numbers follow NodeRuntime::process_inbox order</text>
-      </svg>
-    </div>
-
-    <div class="cards">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-dot emerald"></div>
-          <h3>Crates</h3>
-        </div>
-        <ul>
-          <li>• crates/crci-core — protocol library (lib + cdylib), HTTP API, UniFFI exports, simulation code</li>
-          <li>• crates/crci-node — crci-node CLI, helper binaries, integration tests, benchmark harnesses</li>
-          <li>• bindings/kotlin/generate.sh — regenerates the Android Kotlin bindings</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-dot cyan"></div>
-          <h3>Clients</h3>
-        </div>
-        <ul>
-          <li>• web/dashboard — React + Vite, reads one node's HTTP/WS API</li>
-          <li>• crci-android — Compose demo app, in-process node via UniFFI, no networking</li>
-          <li>• Dockerfile + docker-compose.yml — 2 honest nodes, 1 adversary, dashboard</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-dot rose"></div>
-          <h3>Where the paper's mechanism lives</h3>
-        </div>
-        <ul>
-          <li>• Strikes, bans and the replay filter run in NodeRuntime for every message, TCP included</li>
-          <li>• cargo benches run in-process; the testbed runs real processes (docs/benchmarks.md)</li>
-          <li>• On TCP strikes bind to the key a neighbour proved in the handshake</li>
-        </ul>
-      </div>
-    </div>
-
-    <p class="footer">
-      CRCI v2.1.0 · diagram of the code as of 2026-11-07 · details in docs/architecture.md
-    </p>
-  </div>
-
-  <script>
-    async function copyAsImage(btn) {
-      const orig = btn.textContent;
-      try {
-        const el = document.getElementById('report-container');
-        const r = el.getBoundingClientRect();
-        const pad = 32;
-        const canvas = await html2canvas(document.body, { backgroundColor: '#020617', scale: 2, useCORS: true, ignoreElements: (e) => e.classList && e.classList.contains('toolbar'), x: r.left + window.scrollX - pad, y: r.top + window.scrollY - pad, width: r.width + pad * 2, height: r.height + pad * 2 });
-        const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-        btn.textContent = '✓ Copied!';
-      } catch (e) {
-        btn.textContent = '✗ Failed';
-      }
-      setTimeout(() => btn.textContent = orig, 2000);
-    }
-
-    async function downloadPNG(btn) {
-      const orig = btn.textContent;
-      btn.textContent = '⏳ ...';
-      try {
-        const el = document.getElementById('report-container');
-        const r = el.getBoundingClientRect();
-        const pad = 32;
-        const canvas = await html2canvas(document.body, { backgroundColor: '#020617', scale: 2, useCORS: true, ignoreElements: (e) => e.classList && e.classList.contains('toolbar'), x: r.left + window.scrollX - pad, y: r.top + window.scrollY - pad, width: r.width + pad * 2, height: r.height + pad * 2 });
-        const link = document.createElement('a');
-        link.download = 'crci-architecture.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        btn.textContent = '✓ Done!';
-      } catch (e) {
-        btn.textContent = '✗ Failed';
-      }
-      setTimeout(() => btn.textContent = orig, 2000);
-    }
-
-    async function downloadPDF(btn) {
-      const orig = btn.textContent;
-      btn.textContent = '⏳ ...';
-      try {
-        const el = document.getElementById('report-container');
-        const r = el.getBoundingClientRect();
-        const pad = 32;
-        const canvas = await html2canvas(document.body, { backgroundColor: '#020617', scale: 2, useCORS: true, ignoreElements: (e) => e.classList && e.classList.contains('toolbar'), x: r.left + window.scrollX - pad, y: r.top + window.scrollY - pad, width: r.width + pad * 2, height: r.height + pad * 2 });
-        const imgData = canvas.toDataURL('image/png');
-        const { jsPDF } = window.jspdf;
-        const orientation = canvas.width > canvas.height ? 'landscape' : 'portrait';
-        const pdf = new jsPDF({ orientation, unit: 'px', format: [canvas.width, canvas.height], hotfixes: ['px_scaling'] });
-        pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
-        pdf.save('crci-architecture.pdf');
-        btn.textContent = '✓ Done!';
-      } catch (e) {
-        btn.textContent = '✗ Failed';
-      }
-      setTimeout(() => btn.textContent = orig, 2000);
-    }
-  </script>
+<!-- Legend -->
+<rect class="rose" x="20" y="993" width="16" height="16" style="rx:4px"/>
+<text x="44" y="1006">A failed check costs the neighbour a strike</text>
+<rect class="blue" x="336" y="993" width="16" height="16" style="rx:4px"/>
+<text x="360" y="1006">Drops without a strike, or a supporting module</text>
+<rect class="green" x="684" y="993" width="16" height="16" style="rx:4px"/>
+<text x="708" y="1006">Passed every check</text>
+</svg>
 </body>
 </html>
