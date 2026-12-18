@@ -45,7 +45,7 @@
 library. Both lead to NodeRuntime, which applies six checks in order: ban list, duplicate check, neighbour budget,
 signature and identity, author budget, replay window. The duplicate, signature and replay checks can cost the sending
 neighbour a strike in this node's local reputation, which feeds the ban list. The crci-node program runs the TCP node
-and serves the HTTP and WebSocket API to the web dashboard.</desc>
+and serves a read-only HTTP and WebSocket API to tools on the same machine.</desc>
 <defs>
   <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="#8391a1"/></marker>
   <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="#bb6b65"/></marker>
@@ -62,8 +62,8 @@ and serves the HTTP and WebSocket API to the web dashboard.</desc>
 <text class="name" x="606" y="119">Android app</text>
 <text x="606" y="140">Demo, no networking</text>
 <rect class="outside" x="764" y="92" width="196" height="64"/>
-<text class="name" x="862" y="119">Web dashboard</text>
-<text x="862" y="140">React</text>
+<text class="name" x="862" y="119">Local tools</text>
+<text x="862" y="140">curl, Prometheus</text>
 
 <!-- Crates -->
 <rect class="core" x="24" y="200" width="708" height="818"/>
@@ -77,7 +77,7 @@ and serves the HTTP and WebSocket API to the web dashboard.</desc>
 <line x1="862" y1="157" x2="862" y2="199" marker-end="url(#a)"/>
 <text class="left" x="266" y="183">TCP, signed but not encrypted</text>
 <text class="left" x="618" y="183">in-process</text>
-<text class="left" x="874" y="183">port 8080</text>
+<text class="left" x="874" y="183">127.0.0.1:8080</text>
 
 <!-- Entry points -->
 <rect class="blue" x="40" y="252" width="428" height="70"/>
@@ -180,19 +180,19 @@ and serves the HTTP and WebSocket API to the web dashboard.</desc>
 <text x="862" y="554">Can keep its key</text>
 <text x="862" y="574">in a file</text>
 <rect class="sand" x="764" y="624" width="196" height="124"/>
-<text class="name" x="862" y="656">Demos</text>
-<text x="862" y="682">Crisis, stress and chaos</text>
-<text x="862" y="702">scenarios that run</text>
+<text class="name" x="862" y="656">Simulator</text>
+<text x="862" y="682">Real NodeRuntime,</text>
+<text x="862" y="702">up to 5 000 nodes</text>
 <text x="862" y="722">in one process</text>
 <rect class="sand" x="764" y="764" width="196" height="140"/>
-<text class="name" x="862" y="804">Adversary clients</text>
+<text class="name" x="862" y="804">Adversary client</text>
 <text x="862" y="830">Replays, floods and</text>
 <text x="862" y="850">forged signatures</text>
 <text x="862" y="870">to test the checks</text>
 <rect class="sand" x="764" y="920" width="196" height="82"/>
 <text class="name" x="862" y="943">Benchmarks</text>
-<text x="862" y="966">Cargo benches and</text>
-<text x="862" y="986">mesh simulation</text>
+<text x="862" y="966">Crypto, recovery and</text>
+<text x="862" y="986">ablation benches</text>
 <line x1="862" y1="361" x2="862" y2="323" marker-end="url(#a)"/>
 <line x1="763" y1="485" x2="717" y2="485" marker-end="url(#a)"/>
 

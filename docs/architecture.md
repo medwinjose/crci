@@ -11,13 +11,11 @@ Diagram: [`architecture/crci-architecture.svg`](architecture/crci-architecture.s
 | Path | Contents |
 |---|---|
 | `crates/crci-core/` | Library crate: protocol logic, reputation, replay filter, cryptography, storage, transports, UniFFI exports and the in-process mesh simulator. Built as `lib` and `cdylib`. |
-| `crates/crci-node/` | The `crci-node` CLI, the Axum HTTP API, demo code, helper binaries, integration tests and benchmark harnesses. |
+| `crates/crci-node/` | The `crci-node` CLI, the Axum HTTP API, the adversary client, integration tests, benchmark harnesses and the in-process simulator (`examples/mesh_sim`). |
 | `crci-android/` | Jetpack Compose demo app that calls `crci-core` through UniFFI-generated Kotlin bindings. |
 | `bindings/kotlin/generate.sh` | Regenerates those Kotlin bindings. |
-| `web/dashboard/` | React + Vite dashboard that reads a node's HTTP API and WebSocket feeds. |
 | `docs/` | Documentation, ADRs, TLA+ specification, OpenAPI description and run evidence. |
-| `scripts/` | Demo, cross-build and chaos helper scripts (see `scripts/README.md`). |
-| `Dockerfile`, `docker-compose.yml` | Container build and a 3-container demo mesh plus dashboard. |
+| `scripts/` | Emulation testbed, simulation and figure scripts, cross-build and the documentation check (see `scripts/README.md`). |
 | `.github/workflows/` | CI (`ci.yml`) and tag-triggered release builds (`release.yml`). |
 
 ## Message path
@@ -351,15 +349,13 @@ own listen address, so it must be an address the peers can reach: a node listeni
 | `ttl.rs` | Round-based message TTL and storage pruning with tombstones. |
 | `merkle.rs` | Per-node SHA-256 hash chain of state snapshots and divergence alerts. |
 | `aeda.rs` | AEDA: rule-based zone escalation and misinformation tagging (demonstration only). |
-| `node.rs`, `mesh.rs` | In-process mesh simulator with zone-level, reputation-weighted severity aggregation. |
-| `discovery.rs` | In-memory peer discovery simulation (beacons, K-bucket table). No real I/O. |
+| `mesh.rs` | In-process mesh simulator with zone-level, reputation-weighted severity aggregation. |
 | `routing.rs` | Priority scoring for outbound scheduling. |
-| `security.rs` | Node-ID derivation, payload audit, audit log types. |
-| `storage/` | `EncryptedStore`: AES-256-GCM with an Argon2id-derived key; `legacy.rs` is the older format. |
-| `transport/` | `Transport` trait; `tcp.rs` (real), `sim.rs` (in-memory), `multiplexer.rs`; `ble.rs` and `lora.rs` are stubs that return `NotAvailable`. |
+| `security.rs` | Zone membership registry used by the gossip pipeline. |
+| `storage/` | `EncryptedStore`: AES-256-GCM with an Argon2id-derived key; `legacy.rs` is the older format, called only by tests now. |
+| `transport/` | `Transport` trait; `tcp.rs` (the network transport) and `sim.rs` (in-memory, for the simulator and tests). |
 | `metrics.rs` | Counters exported in Prometheus text format at `/metrics`. |
 | `ffi.rs` | UniFFI exports used by the Android app. |
-| `wasm.rs` | Interface for sandboxed edge modules; no WebAssembly engine is linked (in-process stand-in only). |
 
 `crci-core` holds the protocol only: it has no HTTP server and no command-line parser (`axum`, `tower` and
 `uuid` are gone; `clap` is reached only through the `bindgen` feature that builds `uniffi-bindgen`). The
@@ -370,23 +366,24 @@ The desktop-only code lives in the library target of `crates/crci-node`:
 | Module | Role |
 |---|---|
 | `api.rs`, `api_types.rs` | Axum HTTP + WebSocket API (see `docs/openapi.json`). |
-| `bench.rs`, `bench_extended.rs`, `stress.rs`, `chaos.rs`, `crisis.rs`, `byzantine_behavior.rs` | Simulation, demo and adversary code used by the CLI demo mode and the Byzantine agent. |
+| `byzantine_behavior.rs` | The adversary behind `crci-node --byzantine` (tests and testbed). |
 
 ## Binaries (`crates/crci-node`)
 
 | Binary | Purpose |
 |---|---|
-| `crci-node` | Main CLI. `--listen` (+ `--peers`/`--dial`) runs a TCP node with the HTTP API on port 8080. `--send … --to …` sends one message. `--byzantine <mode> --to …` runs an adversary that sends signed frames (`replay`, `false_allclear`, `sybil`, `flood`, `partition_heal`) or frames that must be rejected (`bad_signature`, `unsigned`, `unsigned_mce`). With no arguments it runs a scripted in-process demonstration and serves the API. Experiment options for a `--listen` node: `--emit-count`/`--emit-interval-ms`/`--emit-delay-ms` originate signed messages periodically; `--replay-after-ms`/`--replay-copies` make the node send every gossip message several times from then on (fault injection); both delays count from process start, or from `--experiment-epoch-unix-ms` so that many nodes share one schedule. `--corrupt-signatures` (with `--corrupt-for-ms` to stop after a while) makes the node corrupt the signature of everything it sends from the fault on. `--defence full|static-bucket|vanilla`, `--strikes-to-ban K` and `--replay-window W` (at most 1024) switch defences off or change the strike threshold and the replay window (baselines and ablations; the defaults are the protocol as shipped). Origination, acceptance and bans are logged with a Unix-millisecond timestamp (`at_ms=`). |
-| `byzantine_agent`, `adv_client` | Stand-alone adversary clients. |
+| `crci-node` | Main CLI. `--listen` (+ `--peers`/`--dial`) runs a TCP node with the HTTP API on `127.0.0.1:8080` (local machine only). `--send … --to …` sends one message. `--byzantine <mode> --to …` runs an adversary that sends signed frames (`replay`, `false_allclear`, `sybil`, `flood`, `partition_heal`) or frames that must be rejected (`bad_signature`, `unsigned`, `unsigned_mce`). With no arguments it prints its options. Experiment options for a `--listen` node: `--emit-count`/`--emit-interval-ms`/`--emit-delay-ms` originate signed messages periodically; `--replay-after-ms`/`--replay-copies` make the node send every gossip message several times from then on (fault injection); both delays count from process start, or from `--experiment-epoch-unix-ms` so that many nodes share one schedule. `--corrupt-signatures` (with `--corrupt-for-ms` to stop after a while) makes the node corrupt the signature of everything it sends from the fault on. `--defence full|static-bucket|vanilla`, `--strikes-to-ban K` and `--replay-window W` (at most 1024) switch defences off or change the strike threshold and the replay window (baselines and ablations; the defaults are the protocol as shipped). Origination, acceptance and bans are logged with a Unix-millisecond timestamp (`at_ms=`). |
 | `uniffi-bindgen` (in `crci-core`, feature `bindgen`) | Generates Kotlin bindings. |
 
-## Android and web
+## Android and HTTP API
 
 - **Android:** `crci-android` loads `libcrci_core.so` (built with `cargo ndk`, not committed) through the
   bindings in `app/src/main/kotlin/dev/crci/android/ffi/CrciCore.kt`. The app calls the FFI surface
   directly; it does not use the HTTP API.
-- **Dashboard:** `web/dashboard` reads `/api/v1/peers`, `/chain/head`, `/health` and the
-  `/ws/divergences` WebSocket of one node (default `http://localhost:8080`).
+- **HTTP API:** read-only (`docs/openapi.json`), bound to `127.0.0.1:8080`, 60 requests per minute per
+  address. `/health` counts the misbehaviour the node has detected (replays, forgeries); `/metrics` is Prometheus text. The TCP node does not
+  feed the divergence endpoints (`/divergences`, `/ws/divergences`: always empty there), and `/api/v1/peers`
+  reports no reputation (always 1.0): the reputation of each peer is in the node's log.
 
 ## Build features
 

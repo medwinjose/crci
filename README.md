@@ -43,7 +43,7 @@ CRCI moves misbehaviour isolation **into the gossip layer itself** and makes it 
 | Design decision | Instead of | Why | Record |
 |---|---|---|---|
 | Local reputation and isolation | PBFT-style consensus | No membership requirement; O(n) instead of O(n²) traffic | [ADR 002](docs/adr/002-reputation-over-pbft.md) |
-| Custom transport behind a `Transport` trait | A general-purpose P2P framework | Small, auditable networking layer; other media (BLE, LoRa) plug in behind the same trait | [ADR 001](docs/adr/001-custom-tcp-transport.md) |
+| Custom transport behind a `Transport` trait | A general-purpose P2P framework | Small, auditable networking layer; another medium would plug in behind the same trait | [ADR 001](docs/adr/001-custom-tcp-transport.md) |
 | Hash-chained local state | CRDTs | Ordered, tamper-evident record of what a node has seen | [ADR 003](docs/adr/003-merkle-over-crdt.md) |
 
 ## Architecture
@@ -95,11 +95,11 @@ Every number above links back to a raw data file and the exact command in
 ## Engineering
 
 - **Rust workspace:** `crci-core` (protocol library, also built as a shared library) and `crci-node`
-  (CLI node, integration tests, benchmark harnesses).
+  (CLI node, HTTP API, integration tests, benchmark harnesses).
 - **Security:** Ed25519 signatures (`ed25519-dalek`), AES-256-GCM encrypted local storage with an
   Argon2id-derived key, rate limits and connection admission charged per network address.
-- **Interfaces:** HTTP + WebSocket API ([OpenAPI](docs/openapi.json)), Prometheus metrics, a React
-  dashboard, and an Android app that calls the Rust core directly through UniFFI-generated Kotlin bindings.
+- **Interfaces:** HTTP + WebSocket API on the local machine ([OpenAPI](docs/openapi.json)), Prometheus
+  metrics, and an Android app that calls the Rust core directly through UniFFI-generated Kotlin bindings.
 - **Verification:** unit and integration test suite, property-based tests (proptest) showing that honest
   reordering within the replay window never costs a relay reputation or loses a message, TLA+ models of the isolation protocol, exhaustively model-checked on small instances for safety and delivery and tied to the code by replaying TLC's transitions and behaviours through the real runtime,
   analytical bounds on the reputation and strike rules with written proofs, each reputation bound also checked against the code
@@ -120,7 +120,7 @@ cargo build --workspace
 cargo test --workspace
 ```
 
-Run a node (HTTP API on port 8080), then send it a message from a second terminal:
+Run a node (HTTP API on 127.0.0.1:8080), then send it a message from a second terminal:
 
 ```bash
 cargo run -p crci-node --bin crci-node -- --listen 127.0.0.1:7001 --label node-a
@@ -148,9 +148,6 @@ Re-run every model-checking configuration (needs Java 11+; about 85 min on 12 co
 make tla
 ```
 
-A Docker Compose demo (two honest nodes, one adversarial node, and the dashboard) is in
-`docker-compose.yml`; see [scripts/README.md](scripts/README.md).
-
 ## Research status and roadmap
 
 CRCI is an active research project. The isolation pipeline runs in the node runtime used by both the
@@ -165,19 +162,18 @@ comes from one node build ([final data set](docs/benchmarks.md#final-build-every
 Keys are free, so a TCP node charges its connection, handshake, frame and message limits to each sender's
 network address rather than its key: one machine gains nothing from more keys
 ([proof](docs/formal-verification.md#analytical-bounds), Theorem 6).
-Out of scope: adversaries with many network addresses, colluding adversaries, and physical LoRa/BLE radios (the BLE and
-LoRa transports are interface stubs). Known gaps are tracked in [docs/threat-model.md](docs/threat-model.md).
+Out of scope: adversaries with many network addresses, colluding adversaries, and radio links (TCP is the only
+transport). Known gaps are tracked in [docs/threat-model.md](docs/threat-model.md).
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | `crates/crci-core` | Protocol library: runtime, reputation, replay filter, cryptography, storage, transports |
-| `crates/crci-node` | CLI node, integration tests, benchmark harnesses |
+| `crates/crci-node` | CLI node, HTTP API, integration tests, benchmark harnesses, simulator |
 | `crci-android` | Android app using the Rust core through UniFFI |
-| `web/dashboard` | React dashboard for a node's HTTP API |
 | `docs` | Architecture, threat model, benchmarks, ADRs, TLA+ model, raw evidence ([index](docs/README.md)) |
-| `scripts` | Demo, build and documentation-check scripts |
+| `scripts` | Testbed, simulation, figure, build and documentation-check scripts |
 
 ## Paper and citation
 

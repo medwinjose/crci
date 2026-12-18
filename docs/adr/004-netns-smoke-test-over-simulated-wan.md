@@ -13,7 +13,8 @@ GitHub-hosted runner is not practical because of memory and CPU limits.
 
 Add `crates/crci-node/tests/chaos_wan_real_tests.rs`. It starts 5 `crci-node` processes in separate Linux
 network namespaces with `tc netem` delay and loss, and runs as an `#[ignore]` test in CI on
-`ubuntu-latest`. Keep the 100-node simulation as an in-process test.
+`ubuntu-latest`. Keep the 100-node simulation as an in-process test (later removed: it modelled its own toy
+nodes, not CRCI; the in-process simulator `examples/mesh_sim` runs the real runtime instead).
 
 ## Consequences
 

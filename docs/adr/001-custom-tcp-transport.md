@@ -29,6 +29,6 @@ payload (at most 1 MiB).
   handshake, connection limits and timeouts when this was decided; with per-host admission, relay queues
   and their tests it is about 1 900 lines today, still one file).
 - Direct control over framing, limits and error handling.
-- Other media can implement the same trait (`ble.rs` and `lora.rs` are stubs today).
+- Other media can implement the same trait (none does today; the radio stubs were removed as unused).
 
 Moving to `rust-libp2p` later remains possible because callers only depend on the `Transport` trait.

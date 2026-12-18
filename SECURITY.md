@@ -27,4 +27,4 @@ The full list, with the code location of each defence and gap, is in
   passphrase file and the device. Without it a node has a new key, and a new ID, at every start.
 - Sybil resistance is minimal.
 - Keys are held in process memory; there is no hardware-backed key storage.
-- BLE and LoRa transports are stubs.
+- TCP is the only transport; there is no radio transport.

@@ -6,7 +6,28 @@ git history; `git log` is the complete record.
 
 ## [Unreleased]
 
+### Removed
+- The web dashboard (`web/dashboard`), the Docker image, `docker-compose.yml` and the demo and chaos scripts that
+  drove them (`scripts/demo.*`, `scripts/test_demo.*`, `scripts/chaos.sh`). The dashboard could not read the
+  node's API from a browser (no CORS headers), showed no alert when the node banned a peer, and its build failed;
+  the image pinned a Rust version older than the dependencies need.
+- The scripted demonstration that `crci-node` ran with no arguments (it now prints its options), and the modules
+  only it used: `bench`, `bench_extended`, `stress`, `chaos`, `crisis` (crci-node) and `wasm`, `discovery`
+  (crci-core), plus the demo-only parts of `security` (audit log, payload audit, priority queue, weighted rescue
+  counter).
+- The BLE and LoRa transport stubs and the transport multiplexer: none carried a message. TCP is the only
+  transport; the `Transport` trait stays.
+- The stand-alone `byzantine_agent` (the same adversary is `crci-node --byzantine`) and `adv_client` binaries.
+- The HTTP endpoints `/simulate/panic` and `/api/v1/inject`: both answered as if a message had been queued and
+  queued nothing.
+- Two tests of toy models rather than of CRCI (`chaos_wan_100_tests`, which simulated its own nodes, and
+  `spawn_panic_isolation_tests`, which tested the async runtime), and the tests of the removed code.
+- Unused dependencies (`tower-http`, `tokio-util`, `async-trait`, `futures`, `thiserror`, `argon2`, `bincode` in
+  `crci-node`; `futures` in `crci-core`).
+
 ### Changed
+- The HTTP API listens on `127.0.0.1:8080` instead of every interface, and reports the crate version (it said
+  0.1.0).
 - `crci-core` no longer contains the HTTP API or the demo, stress, chaos and benchmark code: they moved to the
   library target of `crci-node`, and `axum`, `tower`, `tower-http`, `clap` and `uuid` are no longer
   dependencies of the protocol library that the Android app links. The Kotlin binding generator is built with

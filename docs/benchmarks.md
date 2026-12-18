@@ -1095,7 +1095,7 @@ it would take 13 frames, at DR4–DR7 three. In the canonical encoding plus sign
 eleven BLE frames at the default MTU, and a message with a 100-byte note (327 bytes) fits no single LoRaWAN frame.
 A sync request is larger than a gossip message and its digest grows with the origins and held sequence numbers:
 five origins already need 1 050 bytes. Nothing here measures airtime, duty-cycle limits or fragmentation
-overhead, and no radio code exists (the LoRa and BLE transports are stubs).
+overhead, and no radio code exists (TCP is the only transport).
 
 ## Proof-of-work identity minting cost
 
