@@ -1,7 +1,7 @@
 # ADR 004: Network-Namespace Smoke Test in CI instead of a Simulated 100-Node WAN
 
 - **Date:** 2026-09-08
-- **Status:** Accepted (the 5-node limit applies to CI only; a larger evaluation testbed is planned)
+- **Status:** Accepted (the 5-node limit applies to CI only; the evaluation testbed in `scripts/testbed/` runs real nodes at larger scale)
 
 ## Context
 
@@ -21,4 +21,4 @@ nodes, not CRCI; the in-process simulator `examples/mesh_sim` runs the real runt
 - CI shows that real `crci-node` processes start, bind and run for 10 s under netem.
 - The test asserts nothing about delivery, isolation or partitions (see
   [benchmarks.md](../benchmarks.md#wan-smoke-test)). It is a smoke test, not an evaluation.
-- Scale experiments need a separate 20–50 node testbed.
+- Scale experiments run on the separate emulation testbed (`scripts/testbed/`, see [benchmarks.md](../benchmarks.md)).
