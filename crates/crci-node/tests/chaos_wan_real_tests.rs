@@ -1,8 +1,7 @@
 //! 5-node REAL WAN chaos suite using Linux network namespaces and tc/netem.
 //!
-//! Replaces the simulated chaos_wan_100_tests.rs with real OS-level
-//! network impairments.
-//! Downscaled from 100 to 5 nodes because 100 isolated network stacks and
+//! Real `crci-node` processes under OS-level network impairments.
+//! 5 nodes rather than 100 because 100 isolated network stacks and
 //! full Tokio runtimes on a 2-core, 7GB RAM CI runner causes OOM and thrashing.
 //!
 //! Required: sudo, iproute2 (ip, tc), running on Linux.
