@@ -1,9 +1,6 @@
 use crci_core::identity::Identity;
 use crci_core::message::{Message, Signal, Visibility};
-use crci_core::transport::{
-    BleConfig, BleTransport, LoraConfig, LoraTransport, NetworkMessage, TcpTransport, Transport,
-    TransportError, TransportMultiplexer,
-};
+use crci_core::transport::{NetworkMessage, TcpTransport, Transport};
 use std::net::SocketAddr;
 use tokio::time::Duration;
 
@@ -86,104 +83,6 @@ async fn tcp_transport_send_receive_roundtrip() {
 
     assert_eq!(sender, tcp1.node_id.clone());
     assert_eq!(received.id, "msg-node-1");
-}
-
-#[tokio::test]
-async fn ble_transport_returns_not_available() {
-    let ble = BleTransport::new(BleConfig {
-        device_name: "test".to_string(),
-        service_uuid: "000".to_string(),
-        mtu: 512,
-    });
-
-    assert!(!ble.is_available());
-
-    let msg = dummy_message("node-1");
-    let res = ble.send(&"peer".to_string(), &msg).await;
-    assert!(matches!(res, Err(TransportError::NotAvailable)));
-}
-
-#[tokio::test]
-async fn lora_transport_returns_not_available() {
-    let lora = LoraTransport::new(LoraConfig {
-        frequency_hz: 915_000_000,
-        spreading_factor: 7,
-        bandwidth_khz: 125,
-        coding_rate: 5,
-    });
-
-    assert!(!lora.is_available());
-
-    let msg = dummy_message("node-1");
-    let res = lora.send(&"peer".to_string(), &msg).await;
-    assert!(matches!(res, Err(TransportError::NotAvailable)));
-}
-
-#[tokio::test]
-async fn multiplexer_falls_through_to_tcp() {
-    let addr1: SocketAddr = "127.0.0.1:0".parse().unwrap();
-    let addr2: SocketAddr = "127.0.0.1:0".parse().unwrap();
-
-    let tcp1 = TcpTransport::bind(
-        addr1,
-        crci_core::identity::Identity::new("transport").signing_key,
-    )
-    .await
-    .unwrap();
-    let tcp2 = TcpTransport::bind(
-        addr2,
-        crci_core::identity::Identity::new("transport").signing_key,
-    )
-    .await
-    .unwrap();
-
-    let lora = LoraTransport::new(LoraConfig {
-        frequency_hz: 915_000_000,
-        spreading_factor: 7,
-        bandwidth_khz: 125,
-        coding_rate: 5,
-    });
-
-    let tcp1_identity = tcp1.node_id.clone();
-    let multiplexer = TransportMultiplexer::new(vec![Box::new(lora), Box::new(tcp1)]);
-    let dest_node_id = tcp2.listen_addr.to_string();
-    let msg = dummy_message("node-1");
-
-    tokio::time::sleep(Duration::from_millis(50)).await;
-
-    // Send through multiplexer (Lora is unavailable, should fall through to TCP)
-    multiplexer.send(&dest_node_id, &msg).await.unwrap();
-
-    // Receive on TCP2
-    let (sender, received) = tokio::time::timeout(Duration::from_secs(2), tcp2.receive())
-        .await
-        .expect("Timeout waiting for message")
-        .expect("Receive failed");
-
-    assert_eq!(sender, tcp1_identity);
-    assert_eq!(received.id, "msg-node-1");
-}
-
-#[tokio::test]
-async fn multiplexer_all_fail_returns_error() {
-    let lora = LoraTransport::new(LoraConfig {
-        frequency_hz: 915_000_000,
-        spreading_factor: 7,
-        bandwidth_khz: 125,
-        coding_rate: 5,
-    });
-
-    let ble = BleTransport::new(BleConfig {
-        device_name: "test".to_string(),
-        service_uuid: "000".to_string(),
-        mtu: 512,
-    });
-
-    let multiplexer = TransportMultiplexer::new(vec![Box::new(lora), Box::new(ble)]);
-    let msg = dummy_message("node-1");
-
-    let res = multiplexer.send(&"peer".to_string(), &msg).await;
-    assert!(matches!(res, Err(TransportError::NotAvailable)));
 }
 
 #[tokio::test]

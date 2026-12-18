@@ -1,6 +1,3 @@
-pub mod ble;
-pub mod lora;
-pub mod multiplexer;
 pub mod sim;
 pub mod tcp;
 
@@ -11,8 +8,6 @@ pub type NetworkMessage = crate::runtime::WireMessage;
 #[derive(Debug, Clone, PartialEq)]
 pub enum TransportType {
     Tcp,
-    Ble,
-    Lora,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -36,12 +31,6 @@ pub trait Transport: Send + Sync {
 }
 
 // Re-exports
-#[allow(unused_imports)]
-pub use ble::{BleConfig, BleTransport};
-#[allow(unused_imports)]
-pub use lora::{LoraConfig, LoraTransport};
-#[allow(unused_imports)]
-pub use multiplexer::TransportMultiplexer;
 #[allow(unused_imports)]
 pub use sim::{LegacyTransport, SharedInbox, SimTransport};
 #[allow(unused_imports)]
