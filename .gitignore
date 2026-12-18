@@ -5,8 +5,6 @@
 /fuzz/artifacts/
 **/*.rs.bk
 *.profraw
-web/dashboard/node_modules/
-web/dashboard/dist/
 crci-android/.gradle/
 crci-android/.kotlin/
 crci-android/app/build/
@@ -15,7 +13,6 @@ crci-android/app/src/main/jniLibs/**/*.so
 
 # ── Local configuration and secrets ──────────────────────────────────────────
 .env
-web/dashboard/.env
 crci-android/local.properties
 
 # ── Generated at run time ────────────────────────────────────────────────────
