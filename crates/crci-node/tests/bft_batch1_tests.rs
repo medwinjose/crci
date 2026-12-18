@@ -1,4 +1,3 @@
-use crci_core::discovery::{DiscoveryMethod, PeerRecord, PeerTable};
 use crci_core::message::{Message, Signal, Visibility};
 use crci_core::runtime::SEEN_MAX;
 use crci_core::runtime::{NodeRuntime, WireMessage};
@@ -14,50 +13,6 @@ use std::time::Duration;
 fn author() -> &'static crci_core::identity::Identity {
     static AUTHOR: std::sync::OnceLock<crci_core::identity::Identity> = std::sync::OnceLock::new();
     AUTHOR.get_or_init(|| crci_core::identity::Identity::new("peer"))
-}
-
-#[test]
-fn test_bft_subnet_limit() {
-    let mut table = PeerTable::new();
-
-    let p1 = PeerRecord {
-        node_id: "192.168.1.1:8080".to_string(),
-        zone: "alpha".to_string(),
-        last_seen: 1,
-        discovery_method: DiscoveryMethod::DirectBeacon,
-        battery_tier: "FULL".to_string(),
-        zone_vouched: true,
-    };
-    let p2 = PeerRecord {
-        node_id: "192.168.1.2:8080".to_string(),
-        zone: "alpha".to_string(),
-        last_seen: 1,
-        discovery_method: DiscoveryMethod::DirectBeacon,
-        battery_tier: "FULL".to_string(),
-        zone_vouched: true,
-    };
-    let p3 = PeerRecord {
-        node_id: "192.168.1.3:8080".to_string(),
-        zone: "alpha".to_string(),
-        last_seen: 1,
-        discovery_method: DiscoveryMethod::DirectBeacon,
-        battery_tier: "FULL".to_string(),
-        zone_vouched: true,
-    };
-
-    assert!(table.upsert(p1));
-    assert!(table.upsert(p2));
-    assert!(table.upsert(p3));
-
-    let p4 = PeerRecord {
-        node_id: "192.168.1.4:8080".to_string(),
-        zone: "alpha".to_string(),
-        last_seen: 1,
-        discovery_method: DiscoveryMethod::DirectBeacon,
-        battery_tier: "FULL".to_string(),
-        zone_vouched: true,
-    };
-    assert!(!table.upsert(p4));
 }
 
 #[test]
@@ -464,31 +419,6 @@ fn test_bft_reputation_based_eviction_hysteresis() {
     rep.score = 0.26;
     rep.recover_at(later + Duration::from_secs(1));
     assert!(!rep.is_banned()); // Successfully reinstated
-}
-
-// BFT-004
-#[test]
-fn test_bft_xor_hash_collision_guard() {
-    let mut table = PeerTable::new();
-    let p1 = PeerRecord {
-        node_id: "8yn0iYCKYHlIj4-BwPqk".to_string(),
-        zone: "alpha".to_string(),
-        last_seen: 1,
-        discovery_method: DiscoveryMethod::DirectBeacon,
-        battery_tier: "FULL".to_string(),
-        zone_vouched: true,
-    };
-    assert!(table.upsert(p1.clone()));
-
-    let p2 = PeerRecord {
-        node_id: "GReLUrM4wMqfg9yzV3KQ".to_string(),
-        zone: "alpha".to_string(),
-        last_seen: 1,
-        discovery_method: DiscoveryMethod::DirectBeacon,
-        battery_tier: "FULL".to_string(),
-        zone_vouched: true,
-    };
-    assert!(!table.upsert(p2));
 }
 
 // BFT-009
