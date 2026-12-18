@@ -6,7 +6,7 @@ use axum::{
     http::{header, HeaderValue, Method, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
-    routing::{get, post},
+    routing::get,
     Json, Router,
 };
 use serde::{Deserialize, Serialize};
@@ -73,11 +73,6 @@ pub struct PeersResponse {
 pub struct MessagesResponse {
     pub messages: Vec<ApiMessage>,
     pub count: usize,
-}
-
-#[derive(Serialize, Deserialize)]
-pub struct PanicResponse {
-    pub queued: bool,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -158,8 +153,10 @@ async fn hardening_middleware(req: Request, next: Next) -> Response {
         "X-Request-Id",
         HeaderValue::from_str(&req_id).unwrap_or(HeaderValue::from_static("invalid-uuid")),
     );
-    res.headers_mut()
-        .insert("X-CRCI-Version", HeaderValue::from_static("0.1.0"));
+    res.headers_mut().insert(
+        "X-CRCI-Version",
+        HeaderValue::from_static(env!("CARGO_PKG_VERSION")),
+    );
     if is_post {
         res.headers_mut().insert(
             "X-CRCI-Node-Id",
@@ -185,9 +182,10 @@ async fn hardening_middleware(req: Request, next: Next) -> Response {
             "X-Request-Id",
             HeaderValue::from_str(&req_id).unwrap_or(HeaderValue::from_static("invalid-uuid")),
         );
-        new_res
-            .headers_mut()
-            .insert("X-CRCI-Version", HeaderValue::from_static("0.1.0"));
+        new_res.headers_mut().insert(
+            "X-CRCI-Version",
+            HeaderValue::from_static(env!("CARGO_PKG_VERSION")),
+        );
         return new_res;
     }
 
@@ -203,9 +201,10 @@ async fn hardening_middleware(req: Request, next: Next) -> Response {
             "X-Request-Id",
             HeaderValue::from_str(&req_id).unwrap_or(HeaderValue::from_static("invalid-uuid")),
         );
-        new_res
-            .headers_mut()
-            .insert("X-CRCI-Version", HeaderValue::from_static("0.1.0"));
+        new_res.headers_mut().insert(
+            "X-CRCI-Version",
+            HeaderValue::from_static(env!("CARGO_PKG_VERSION")),
+        );
         if is_post {
             new_res.headers_mut().insert(
                 "X-CRCI-Node-Id",
@@ -281,7 +280,6 @@ pub fn build_router(state: Arc<ApiState>) -> Router {
         .route("/status", get(status_handler))
         .route("/peers", get(peers_handler))
         .route("/messages", get(messages_handler))
-        .route("/simulate/panic", post(simulate_panic_handler))
         .route("/ws", get(ws_handler))
         .route("/health", get(health_handler))
         .route("/divergences", get(divergences_handler))
@@ -290,10 +288,6 @@ pub fn build_router(state: Arc<ApiState>) -> Router {
         .route("/ws/divergences", get(ws_divergences_handler))
         .route("/api/v1/status", get(status_v1_handler))
         .route("/api/v1/peers", get(peers_v1_handler))
-        .route(
-            "/api/v1/inject",
-            post(inject_v1_handler).layer(DefaultBodyLimit::max(8192)),
-        )
         .route("/api/v1/openapi.json", get(openapi_handler))
         .route("/metrics", get(metrics_handler))
         .with_state(state.clone());
@@ -310,7 +304,7 @@ async fn status_handler(State(state): State<Arc<ApiState>>) -> Json<StatusRespon
         node_id: state.node_id.clone(),
         uptime_secs: state.start_time.elapsed().as_secs(),
         node_count,
-        version: "0.1.0".to_string(),
+        version: env!("CARGO_PKG_VERSION").to_string(),
     })
 }
 
@@ -332,22 +326,6 @@ async fn messages_handler(State(state): State<Arc<ApiState>>) -> Json<MessagesRe
         .unwrap_or_default();
     let count = messages.len();
     Json(MessagesResponse { messages, count })
-}
-
-async fn simulate_panic_handler(
-    State(state): State<Arc<ApiState>>,
-    _body: String,
-) -> Json<PanicResponse> {
-    let msg = ApiMessage {
-        from: state.node_id.clone(),
-        severity: 5,
-        content: "simulated panic".to_string(),
-        timestamp_ms: 0,
-    };
-    if let Ok(json) = serde_json::to_string(&msg) {
-        let _ = state.ws_tx.send(json);
-    }
-    Json(PanicResponse { queued: true })
 }
 
 async fn ws_handler(ws: WebSocketUpgrade, State(state): State<Arc<ApiState>>) -> impl IntoResponse {
@@ -510,38 +488,6 @@ async fn peers_v1_handler(State(state): State<Arc<ApiState>>) -> Json<PeerListRe
     Json(PeerListResponse { peers })
 }
 
-async fn inject_v1_handler(
-    State(_state): State<Arc<ApiState>>,
-    Json(payload): Json<InjectRequest>,
-) -> Result<(StatusCode, Json<InjectResponse>), ApiError> {
-    if payload.payload.len() > 4096 {
-        return Err(ApiError {
-            code: 400,
-            message: "Payload exceeds 4096 bytes".to_string(),
-        });
-    }
-    if payload.priority > 3 {
-        return Err(ApiError {
-            code: 400,
-            message: "Priority must be 0-3".to_string(),
-        });
-    }
-
-    let message_id = uuid::Uuid::new_v4().to_string();
-    let queued_at = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
-
-    Ok((
-        StatusCode::ACCEPTED,
-        Json(InjectResponse {
-            message_id,
-            queued_at,
-        }),
-    ))
-}
-
 async fn openapi_handler(
 ) -> Result<(header::HeaderMap, String), (StatusCode, Json<serde_json::Value>)> {
     match std::fs::read_to_string("docs/openapi.json") {
@@ -617,7 +563,7 @@ mod tests {
         let body = response.into_body().collect().await.unwrap().to_bytes();
         let status: StatusResponse = serde_json::from_slice(&body).unwrap();
 
-        assert_eq!(status.version, "0.1.0");
+        assert_eq!(status.version, env!("CARGO_PKG_VERSION"));
         assert_eq!(status.node_count, 5);
     }
 }

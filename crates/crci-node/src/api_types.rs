@@ -23,18 +23,6 @@ pub struct PeerInfo {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct InjectRequest {
-    pub payload: String,
-    pub priority: u8,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct InjectResponse {
-    pub message_id: String,
-    pub queued_at: u64,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ApiError {
     pub code: u16,
     pub message: String,

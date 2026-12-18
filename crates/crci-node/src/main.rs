@@ -587,8 +587,8 @@ async fn run_node(
     // Axum REST/WebSocket API on 8080
     let api_state_clone = api_state.clone();
     tokio::spawn(async move {
-        if let Ok(listener) = tokio::net::TcpListener::bind("0.0.0.0:8080").await {
-            println!("Axum API server listening on 0.0.0.0:8080");
+        if let Ok(listener) = tokio::net::TcpListener::bind("127.0.0.1:8080").await {
+            println!("Axum API server listening on 127.0.0.1:8080");
             let _ = axum::serve(listener, api::build_router(api_state_clone)).await;
         }
     });
