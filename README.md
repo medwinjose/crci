@@ -56,13 +56,14 @@ only dropped. Details: [docs/architecture.md](docs/architecture.md).
 
 ## Results
 
-From the accompanying preprint ([doi.org/10.5281/zenodo.23032042](https://doi.org/10.5281/zenodo.23032042)),
-measured with the in-process benchmark harness, 50 deterministic trials per condition:
+Main results, from real `crci-node` processes emulated on one host (up to 100 nodes, up to 20 % packet loss per hop):
 
-| Condition | Strikes to isolation | Isolation time (mean) | Honest peer isolated |
-|---|---|---|---|
-| Replay attack, no delay | 3 | < 1 ms | 0 / 50 |
-| Replay attack, 15 ms between replays | 3 | 45.8 ms | 0 / 50 |
+- A replaying node was banned by all its neighbours in 162 of 162 runs (median 2.0–2.2 s); no honest node was banned.
+- With 10–45 % of the nodes replaying, all 3 958 honest neighbour links banned their replayer.
+- A static token bucket and plain gossip isolated no replayer.
+
+The earlier Zenodo preprint ([doi.org/10.5281/zenodo.23032042](https://doi.org/10.5281/zenodo.23032042)) used a
+single-process evaluation, whose figures these results replace.
 
 - **Reordering:** late or stale packets never count against a neighbour; packets more than W behind
   are dropped instead of delivered.
@@ -163,7 +164,8 @@ Keys are free, so a TCP node charges its connection, handshake, frame and messag
 network address rather than its key: one machine gains nothing from more keys
 ([proof](docs/formal-verification.md#analytical-bounds), Theorem 6).
 Out of scope: adversaries with many network addresses, colluding adversaries, and radio links (TCP is the only
-transport). Known gaps are tracked in [docs/threat-model.md](docs/threat-model.md).
+transport). A neighbour that drops or withholds messages is not isolated, and neither is a replayer slower than
+one replay per 300 s. Known gaps are tracked in [docs/threat-model.md](docs/threat-model.md).
 
 ## Repository layout
 
