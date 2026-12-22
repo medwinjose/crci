@@ -15,7 +15,7 @@ keywords:
   - mesh networking
   - gossip protocol
   - reputation systems
-  - Byzantine fault isolation
+  - misbehavior isolation
   - Rust
 abstract: >-
   Rust implementation of CRCI, a peer-to-peer gossip protocol with local

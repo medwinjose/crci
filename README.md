@@ -56,14 +56,13 @@ only dropped. Details: [docs/architecture.md](docs/architecture.md).
 
 ## Results
 
-From the accompanying preprint ([doi.org/10.5281/zenodo.23032042](https://doi.org/10.5281/zenodo.23032042)),
-measured with the in-process benchmark harness, 50 deterministic trials per condition:
+Main results, from real `crci-node` processes emulated on one host (up to 100 nodes, up to 20 % packet loss
+per hop; settings and further sets in the table below):
 
-| Condition | Strikes to isolation | Isolation time (mean) | Honest peer isolated |
-|---|---|---|---|
-| Replay attack, no delay | 3 | < 1 ms | 0 / 50 |
-| Replay attack, 15 ms between replays | 3 | 45.8 ms | 0 / 50 |
-
+- **Replay isolation:** a replaying node was banned by all its neighbours in 162 of 162 runs (median 2.0–2.2 s),
+  and no honest node was banned.
+- **Many replayers:** with 10–45 % of the nodes replaying, all 3 958 honest neighbour links banned their replayer.
+- **Baselines:** a static token bucket and plain gossip isolated no replayer.
 - **Reordering:** late or stale packets never count against a neighbour; packets more than W behind
   are dropped instead of delivered.
 - **Paced replays:** reputation recovers with elapsed time only (one strike forgiven per 300 s, never
@@ -162,8 +161,9 @@ comes from one node build ([final data set](docs/benchmarks.md#final-build-every
 Keys are free, so a TCP node charges its connection, handshake, frame and message limits to each sender's
 network address rather than its key: one machine gains nothing from more keys
 ([proof](docs/formal-verification.md#analytical-bounds), Theorem 6).
-Out of scope: adversaries with many network addresses, colluding adversaries, and radio links (TCP is the only
-transport). Known gaps are tracked in [docs/threat-model.md](docs/threat-model.md).
+Out of scope: omission (a neighbour that drops or withholds messages is not isolated), adversaries with many
+network addresses, colluding adversaries, and radio links (TCP is the only transport). A replayer slower than one
+replay per 300 s is not isolated. Known gaps are tracked in [docs/threat-model.md](docs/threat-model.md).
 
 ## Repository layout
 
@@ -181,6 +181,7 @@ transport). Known gaps are tracked in [docs/threat-model.md](docs/threat-model.m
 Vellore Institute of Technology, Bhopal.
 
 - Preprint: [doi.org/10.5281/zenodo.23032042](https://doi.org/10.5281/zenodo.23032042)
+  (single-process evaluation; the results above replace its figures)
 - Software archive (all versions): [doi.org/10.5281/zenodo.23033990](https://doi.org/10.5281/zenodo.23033990)
 
 Citation metadata is in [CITATION.cff](CITATION.cff).
